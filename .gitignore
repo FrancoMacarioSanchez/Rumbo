@@ -1,0 +1,8 @@
+.venv/
+.env
+*.sqlite3
+media/
+staticfiles/
+pwa_dist/
+node_modules/
+__pycache__/

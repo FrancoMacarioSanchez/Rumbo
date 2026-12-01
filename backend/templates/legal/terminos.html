@@ -1,0 +1,96 @@
+{% extends "legal/base.html" %}
+{% block title %}Términos y condiciones{% endblock %}
+{% block content %}
+<h1>Términos y condiciones</h1>
+<p class="upd">Última actualización: {{ legal.actualizado }}</p>
+
+<div class="resumen">
+  <p><b>En pocas palabras</b></p>
+  <ul>
+    <li>{{ app_name }} sirve para organizar viajes en grupo. Entrás con tu cuenta de Google.</li>
+    <li>El plan Gratis tiene límites y muestra anuncios discretos. El plan Plus no tiene anuncios.</li>
+    <li>Lo que cargás en un viaje lo ven las personas que invitaste. Vos sos responsable de lo que subís.</li>
+    <li>Los datos de vuelos son informativos: ante cualquier duda, manda lo que diga la aerolínea o el aeropuerto.</li>
+    <li>Podés arrepentirte de una compra dentro de los 10 días y dar de baja el plan cuando quieras, sin trámites.</li>
+  </ul>
+</div>
+
+<nav class="toc" aria-label="Índice">
+  <a href="#titular">Titular</a><a href="#servicio">El servicio</a><a href="#cuenta">Cuenta</a><a href="#contenido">Contenido</a>
+  <a href="#vuelos">Vuelos</a><a href="#gastos">Gastos</a><a href="#planes">Planes y anuncios</a><a href="#pagos">Pagos, arrepentimiento y baja</a>
+  <a href="#uso">Uso permitido</a><a href="#responsabilidad">Responsabilidad</a><a href="#cambios">Cambios</a><a href="#ley">Ley aplicable</a>
+</nav>
+
+<h2 id="titular">1. Quién presta el servicio</h2>
+<p>{{ app_name }} es un servicio de {{ legal.razon_social|default:"CoreX" }}{% if legal.cuit %}, CUIT {{ legal.cuit }}{% endif %}{% if legal.domicilio %}, con domicilio en {{ legal.domicilio }}{% endif %} (en adelante, «nosotros»). Para cualquier consulta escribinos a {% if legal.email %}<a href="mailto:{{ legal.email }}">{{ legal.email }}</a>{% else %}el email de contacto que figura en esta página{% endif %}.</p>
+<p>Al crear una cuenta o usar {{ app_name }} aceptás estos términos y la <a href="/privacidad/">política de privacidad</a>. Si no estás de acuerdo, no uses el servicio.</p>
+
+<h2 id="servicio">2. Qué es {{ app_name }}</h2>
+<p>Es una aplicación web para planificar viajes en grupo: itinerario, vuelos, alojamientos, traslados, mapa, ideas con votación, gastos compartidos, listas, documentos e información útil. Funciona desde el navegador y se puede agregar a la pantalla de inicio del celular. Guarda en tu dispositivo lo último que viste para que puedas consultarlo sin conexión.</p>
+<p>No somos una agencia de viajes: no vendemos pasajes, alojamientos ni excursiones, ni intervenimos en las reservas que hagas con terceros.</p>
+
+<h2 id="cuenta">3. Tu cuenta</h2>
+<ul>
+  <li>Te registrás e ingresás con tu cuenta de Google. Usamos tu nombre, email y foto de perfil para identificarte ante tu grupo.</li>
+  <li>Sos responsable de la seguridad de tu cuenta de Google y de lo que se haga con tu sesión.</li>
+  <li>Si tenés menos de 18 años, necesitás la autorización de tus padres o responsables para usar {{ app_name }}.</li>
+  <li>Podés pedir que borremos tu cuenta en cualquier momento desde <a href="/borrar-cuenta/">Borrar mi cuenta</a>.</li>
+</ul>
+
+<h2 id="contenido">4. Viajes compartidos y contenido</h2>
+<ul>
+  <li>Quien crea un viaje es su organizador. Puede invitar personas con un link, darles permiso para editar o solo ver, sumar integrantes sin cuenta y quitar integrantes.</li>
+  <li>Todo lo que cargues (eventos, notas, gastos, ideas, documentos, fotos) es tuyo. Nos das permiso para guardarlo, procesarlo y mostrarlo a los integrantes del viaje, solo para prestar el servicio.</li>
+  <li>No subas contenido ajeno sin permiso, datos de terceros que no estés autorizado a compartir, ni contenido ilegal u ofensivo. Podemos quitar contenido que viole estos términos.</li>
+  <li>Te recomendamos no subir datos sensibles innecesarios (por ejemplo, fotos de documentos de identidad o números de tarjetas). Si lo hacés, quedan visibles para el grupo del viaje.</li>
+  <li>Si un organizador borra un viaje, se borra para todo el grupo, con sus archivos.</li>
+</ul>
+
+<h2 id="vuelos">5. Información de vuelos</h2>
+<p>El estado de los vuelos (horarios, terminal, puerta de embarque, cinta de equipaje) se obtiene de proveedores externos de datos de aviación y se actualiza periódicamente. Puede tener demoras, errores u omisiones. <b>Es solo informativa</b>: confirmá siempre con tu aerolínea, tu tarjeta de embarque y las pantallas del aeropuerto. No respondemos por vuelos perdidos, cambios no informados ni gastos derivados.</p>
+
+<h2 id="gastos">6. Gastos compartidos</h2>
+<p>La sección de gastos calcula saldos y sugiere transferencias a partir de lo que cargan los integrantes. Es una herramienta de cálculo: {{ app_name }} no procesa ni garantiza pagos entre integrantes, no convierte monedas y no interviene en acuerdos o desacuerdos del grupo.</p>
+
+<h2 id="planes">7. Planes y anuncios</h2>
+<div class="box"><b>Gratis.</b> Hasta 2 viajes en marcha a la vez, hasta 8 personas por viaje, 6 vuelos con seguimiento en vivo por mes y 200 MB para documentos. Los viajes que organizás muestran anuncios.</div>
+<div class="box"><b>Plus.</b> Viajes sin límite, hasta 30 personas por viaje, 60 vuelos con seguimiento en vivo por mes, 5 GB para documentos y sin anuncios, para todo el grupo de los viajes que organizás.</div>
+<p>Los límites y los anuncios dependen del plan de quien organiza cada viaje: el resto del grupo no paga. Los límites vigentes se ven siempre en «Mi cuenta» y pueden cambiar con aviso previo.</p>
+<p>Cómo son los anuncios del plan Gratis:</p>
+<ul>
+  <li>Están siempre identificados como «Anuncio» y muestran quién anuncia.</li>
+  <li>Hay como máximo uno por pantalla, nunca en ventanas emergentes ni dentro de vuelos, gastos o documentos.</li>
+  <li>Los podés ocultar hasta el día siguiente con un toque.</li>
+  <li>Se eligen por el contexto del viaje (por ejemplo, el destino) o, si los provee Google AdSense, por el contenido de la página. No compartimos tus datos personales con los anunciantes. Ver la <a href="/privacidad/">política de privacidad</a>.</li>
+  <li>Los productos o servicios anunciados son responsabilidad de cada anunciante.</li>
+</ul>
+
+<h2 id="pagos">8. Pagos, arrepentimiento y baja</h2>
+<ul>
+  <li>El plan Plus es una suscripción. Antes de contratar te mostramos el precio final, la moneda, la frecuencia de cobro y el medio de pago. El cobro lo procesa el proveedor de pagos indicado en ese momento; no guardamos los datos de tu tarjeta.</li>
+  <li>La suscripción se renueva automáticamente al final de cada período hasta que la des de baja. Si cambia el precio, te avisamos por email con al menos 30 días de anticipación y podés darte de baja antes de que se aplique.</li>
+  <li><b>Arrepentimiento:</b> podés revocar la contratación dentro de los 10 días corridos desde que la hiciste, sin costo ni explicación, desde el <a href="/arrepentimiento/">botón de arrepentimiento</a>. Te devolvemos el total por el mismo medio de pago.</li>
+  <li><b>Baja:</b> podés dar de baja el plan Plus cuando quieras desde el <a href="/baja/">botón de baja</a>, sin iniciar sesión ni hacer otros trámites. La renovación se cancela, seguís con Plus hasta el fin del período ya pagado y después tu cuenta pasa al plan Gratis sin perder tus viajes.</li>
+  <li>Cada pedido de arrepentimiento o baja genera un código de gestión que te mandamos por email.</li>
+</ul>
+
+<h2 id="uso">9. Uso permitido</h2>
+<p>No podés usar {{ app_name }} para actividades ilegales, para enviar spam, para acceder a viajes o cuentas ajenas, para intentar vulnerar la seguridad del servicio, ni para extraer datos de forma automatizada. Podemos suspender o dar de baja cuentas que incumplan estos términos, avisándote cuando sea posible.</p>
+
+<h2 id="responsabilidad">10. Disponibilidad y responsabilidad</h2>
+<ul>
+  <li>Trabajamos para que {{ app_name }} esté disponible y tus datos estén seguros, pero el servicio puede tener interrupciones por mantenimiento, fallas técnicas o de proveedores externos.</li>
+  <li>Te recomendamos tener a mano los comprobantes originales de tus reservas y pasajes.</li>
+  <li>En la medida en que lo permita la ley, no respondemos por daños indirectos derivados del uso del servicio, ni por la información que cargan los integrantes o proveen terceros. Nada en estos términos limita los derechos que te da la Ley de Defensa del Consumidor N.° 24.240.</li>
+</ul>
+
+<h2 id="propiedad">11. Propiedad intelectual</h2>
+<p>La marca, el diseño, el software y las ilustraciones de {{ app_name }} son de CoreX. El contenido que cargás sigue siendo tuyo. Los mapas usan datos de © colaboradores de OpenStreetMap.</p>
+
+<h2 id="cambios">12. Cambios en estos términos</h2>
+<p>Podemos actualizar estos términos. Si el cambio es importante, te avisamos por email o dentro de la app antes de que entre en vigencia. Si seguís usando el servicio después de esa fecha, se entiende que lo aceptás; si no, podés dar de baja tu cuenta.</p>
+
+<h2 id="ley">13. Ley aplicable y reclamos</h2>
+<p>Estos términos se rigen por las leyes de la República Argentina. Para cualquier conflicto son competentes los tribunales del domicilio del usuario consumidor. Antes de eso, escribinos y tratamos de resolverlo.</p>
+<p>También podés hacer tu reclamo ante la Dirección Nacional de Defensa del Consumidor en <a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor" rel="noopener">argentina.gob.ar/produccion/defensadelconsumidor</a> o ante la autoridad de tu provincia.</p>
+{% endblock %}

@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rumbo · Organicen el viaje en grupo sin perderse en el chat</title>
+<meta name="description" content="Vuelos que se actualizan solos, itinerario compartido, ideas para votar y cuentas claras. Para viajes con amigos y en familia.">
+<meta name="theme-color" content="#0F1F4B">
+<link rel="icon" type="image/svg+xml" href="/app/icons/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4869483688453087"
+     crossorigin="anonymous"></script>
+<style>
+/*
+  VOICE   cercana y concreta, voseo, habla de problemas reales del viaje en grupo
+  IDEA    el aeropuerto: carteles amarillos, tablero de partidas, tarjeta de embarque
+  PICTURE diorama isométrico de la isla del viaje con el celular de la app adelante
+  COLOUR  cielo #EEF3FB, azul pista #0F1F4B, azul vuelo #3563FF, amarillo cartel #FFC233
+  TYPE    Bricolage Grotesque en títulos, Instrument Sans en texto, mono solo en códigos
+*/
+:root{
+  --sky:#EEF3FB; --sky-2:#DCE7FA; --paper:#FFFFFF; --navy:#0F1F4B; --navy-2:#1B2D63; --navy-3:#0A1638; --ink-2:#46557A; --muted:#7D89A6;
+  --blue:#3563FF; --blue-2:#2448D8; --yellow:#FFC233; --mint:#14B88F; --coral:#FF5A67; --purple:#8B5CF6; --line:#D8E1F0;
+  --display:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif; --body:'Instrument Sans',ui-sans-serif,system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:var(--body);color:var(--navy);background:var(--paper);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+/* ---------- nav */
+.nav{position:fixed;left:0;right:0;top:0;z-index:50;transition:background .25s,box-shadow .25s}
+.nav.scrolled{background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:74px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:23px;text-decoration:none;letter-spacing:-.03em}
+.logo img{width:36px;height:36px;border-radius:11px;box-shadow:0 6px 14px -6px rgba(15,31,75,.6)}
+.nav nav{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:15px}
+.nav nav a{text-decoration:none;color:var(--ink-2);transition:color .2s}
+.nav nav a:hover{color:var(--navy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:16px;border:0;font-weight:700;font-size:16px;text-decoration:none;transition:transform .2s var(--spring),box-shadow .2s,background .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--navy);color:#fff;box-shadow:0 14px 28px -14px rgba(15,31,75,.9),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn-primary:hover{background:var(--navy-2);transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}
+.btn-yellow{background:var(--yellow);color:var(--navy);box-shadow:0 14px 28px -14px rgba(160,110,0,.9),inset 0 -3px 0 rgba(0,0,0,.08)}
+.btn-yellow:hover{transform:translateY(-2px)}
+.btn-sm{min-height:44px;padding:0 18px;border-radius:13px;font-size:15px}
+.g{width:22px;height:22px;background:#fff;border-radius:50%;padding:3px;flex:none}
+
+/* ---------- hero */
+.hero{position:relative;padding:118px 0 56px;background:radial-gradient(1200px 600px at 75% 20%,#DCE7FA 0%,rgba(220,231,250,0) 70%),linear-gradient(180deg,#F4F8FF 0%,var(--sky) 100%);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(15,31,75,.09) 1.2px,transparent 1.3px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000 0%,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 85%);pointer-events:none}
+.cloud{position:absolute;border-radius:999px;background:#fff;filter:blur(1px);opacity:.9;box-shadow:40px -18px 0 6px #fff,90px 4px 0 -2px #fff}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:24px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 14px 0 6px;border-radius:99px;background:#fff;box-shadow:0 1px 0 var(--line),0 10px 24px -16px rgba(15,31,75,.5);font-weight:600;font-size:14.5px;color:var(--ink-2)}
+.kicker b{display:inline-grid;place-items:center;height:26px;padding:0 10px;border-radius:99px;background:var(--yellow);color:var(--navy);font-size:13px}
+.hero h1{font-size:clamp(46px,5.4vw,78px);font-weight:800;margin-top:22px}
+.hero .lead{font-size:20.5px;color:var(--ink-2);margin-top:24px;max-width:29em}
+.hero .ctas{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;color:var(--ink-2);font-size:14.5px;font-weight:600}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust i{width:22px;height:22px;border-radius:7px;display:inline-grid;place-items:center;background:var(--mint);flex:none}
+
+.stage{position:relative;aspect-ratio:1/0.96;width:100%}
+.stage .layer{position:absolute;transition:transform .6s var(--ease);will-change:transform}
+.stage .dio{inset:-4% -8% 0 4%}
+.stage .dio svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 40px 40px rgba(15,31,75,.18))}
+.phone{left:3%;bottom:-2%;width:40%;aspect-ratio:9/18.6;border-radius:38px;background:#0B1433;padding:9px;box-shadow:0 50px 80px -30px rgba(15,31,75,.7),inset 0 0 0 1.5px #2A3B70;transform-origin:50% 100%}
+.screen{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:var(--sky);font-size:11px;line-height:1.3}
+.notch{position:absolute;top:7px;left:50%;width:34%;height:18px;margin-left:-17%;border-radius:99px;background:#0B1433;z-index:3}
+.sc-top{height:44%;padding:34px 13px 12px;color:#fff;background:linear-gradient(150deg,#6F8FD8 0%,#3E5BA8 55%,#25386F 100%);position:relative}
+.sc-top .t{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.03em;line-height:1;margin-top:6px}
+.sc-top .d{opacity:.9;font-weight:600;margin-top:5px;font-size:10.5px}
+.sc-cd{display:flex;gap:6px;margin-top:10px}
+.sc-cd span{background:rgba(255,255,255,.2);border-radius:10px;padding:5px 8px;font-weight:600;font-size:9.5px}
+.sc-cd b{display:block;font-family:var(--display);font-size:16px;line-height:1}
+.sc-bp{position:absolute;left:10px;right:10px;top:36%;background:#fff;border-radius:16px;box-shadow:0 14px 24px -14px rgba(15,31,75,.6);overflow:hidden}
+.sc-bp .h{background:linear-gradient(135deg,#14275E,#3563FF);color:#fff;padding:9px 11px;display:flex;justify-content:space-between;align-items:center}
+.sc-bp .r{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.03em}
+.sc-bp .g4{display:grid;grid-template-columns:repeat(4,1fr);padding:8px 11px;gap:4px}
+.sc-bp .k{font-size:8.5px;color:var(--muted);font-weight:700}
+.sc-bp .v{font-family:var(--mono);font-weight:700;font-size:14px}
+.sc-bp .y{background:var(--yellow);border-radius:5px;padding:0 4px;display:inline-block}
+.sc-list{position:absolute;left:10px;right:10px;top:59%}
+.sc-row{display:flex;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:7px 9px;margin-top:6px;box-shadow:0 1px 0 var(--line)}
+.sc-row i{width:24px;height:24px;border-radius:8px;flex:none}
+.sc-row b{display:block;font-size:10.5px}
+.sc-row span{color:var(--muted);font-size:9.5px}
+.sc-nav{position:absolute;left:10px;right:10px;bottom:9px;height:34px;border-radius:14px;background:rgba(255,255,255,.9);box-shadow:0 8px 18px -10px rgba(15,31,75,.5);display:flex;align-items:center;justify-content:space-around;padding:0 6px}
+.sc-nav i{width:16px;height:5px;border-radius:3px;background:#C9D3E6}
+.sc-nav i.on{width:46px;height:24px;border-radius:9px;background:var(--navy)}
+.toastc{position:absolute;z-index:4;display:flex;gap:10px;align-items:center;padding:10px 14px 10px 10px;border-radius:16px;background:#fff;box-shadow:0 20px 40px -18px rgba(15,31,75,.55),0 0 0 1px rgba(216,225,240,.8);font-size:14px;font-weight:600;white-space:nowrap}
+.toastc .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;color:#fff;font-weight:800;font-size:13px}
+.toastc small{display:block;color:var(--muted);font-weight:500;font-size:12.5px}
+.t1{right:2%;top:6%}
+.t2{right:-3%;top:47%}
+.t3{left:36%;bottom:4%}
+.toastc{opacity:0;transform:translateY(14px) scale(.95)}
+.ready .toastc{animation:toastIn .7s var(--spring) forwards}
+.ready .t1{animation-delay:.6s}.ready .t2{animation-delay:1.1s}.ready .t3{animation-delay:1.6s}
+@keyframes toastIn{to{opacity:1;transform:none}}
+
+.board{position:relative;margin-top:26px;background:var(--navy);border-radius:18px;padding:14px 18px;color:#fff;box-shadow:0 24px 40px -24px rgba(15,31,75,.9);display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:6px 18px;align-items:center;font-family:var(--mono);font-size:14px}
+.board .h{color:#8EA2D6;font-size:12px;font-family:var(--body);font-weight:600}
+.board .st{font-family:var(--body);font-weight:700;font-size:13px}
+.board .st.ok{color:var(--mint)}.board .st.warn{color:var(--yellow)}
+.flap{display:inline-flex;gap:2px;white-space:nowrap}
+.flap span{display:inline-grid;place-items:center;min-width:.82em;height:1.5em;padding:0 2px;background:#1E3170;border-radius:3px;color:var(--yellow);position:relative;overflow:hidden}
+.flap span::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.45)}
+
+/* ---------- secciones */
+.band{padding:112px 0}
+.sec-head{max-width:760px}
+.sec-head h2{font-size:clamp(38px,4.6vw,62px);font-weight:800}
+.sec-head p{font-size:19px;color:var(--ink-2);margin-top:18px;max-width:36em}
+
+/* ---------- el chat del grupo */
+.chatsec{background:var(--paper)}
+.chatgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:56px;align-items:start}
+.chat{background:#E9EEF7;border-radius:30px;padding:18px;position:relative}
+.chat-h{display:flex;align-items:center;gap:12px;padding:6px 8px 16px}
+.chat-h .gav{width:44px;height:44px;border-radius:14px;background:var(--yellow);display:grid;place-items:center;font-size:22px}
+.chat-h b{display:block;font-size:16px}
+.chat-h span{font-size:13px;color:var(--muted)}
+.msg{display:block;width:fit-content;max-width:88%;text-align:left;border:0;background:#fff;border-radius:6px 20px 20px 20px;padding:10px 14px 9px;margin:0 0 10px;box-shadow:0 1px 0 rgba(15,31,75,.06);transition:transform .25s var(--spring),box-shadow .25s,background .2s}
+.msg .who{font-size:13px;font-weight:700;display:block}
+.msg .txt{font-size:16px;color:var(--navy)}
+.msg .hr{display:block;text-align:right;font-size:11.5px;color:var(--muted);margin-top:2px}
+.msg:hover{transform:translateX(4px)}
+.msg[aria-pressed=true]{background:var(--navy);box-shadow:0 18px 30px -18px rgba(15,31,75,.9);transform:translateX(8px)}
+.msg[aria-pressed=true] .txt,.msg[aria-pressed=true] .hr{color:#fff}
+.msg[aria-pressed=true] .who{color:var(--yellow)!important}
+.answer{position:sticky;top:110px}
+.answer .lbl{font-weight:700;color:var(--blue);font-size:15px}
+.answer h3{font-size:clamp(28px,3vw,38px);margin-top:10px}
+.answer p.x{color:var(--ink-2);margin-top:12px}
+.acard{margin-top:24px;background:#fff;border-radius:24px;box-shadow:0 1px 0 rgba(15,31,75,.05),0 30px 60px -30px rgba(15,31,75,.45);padding:20px;animation:swap .45s var(--spring)}
+@keyframes swap{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.arow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #EEF2F9;font-size:15.5px}
+.arow:first-of-type{border-top:0}
+.arow b{font-variant-numeric:tabular-nums;text-align:right}
+.rc{font-family:var(--mono);font-weight:700;background:var(--sky);border-radius:8px;padding:2px 8px}
+[hidden]{display:none!important}
+.sign{font-family:var(--mono);font-weight:700;background:var(--yellow);border-radius:8px;padding:0 8px}
+.ahead{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.ahead .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+.ahead b{font-family:var(--display);font-size:20px;letter-spacing:-.02em;display:block}
+.ahead span{color:var(--muted);font-size:14px}
+
+/* ---------- un día de viaje */
+.daysec{background:var(--sky)}
+.day{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.day-art{position:sticky;top:110px;aspect-ratio:1/1}
+.day-art svg{width:100%;height:100%;overflow:visible}
+.times{list-style:none;margin:0;padding:0;position:relative}
+.times::before{content:"";position:absolute;left:83px;top:16px;bottom:16px;border-left:2px dashed #C5D2EA}
+.times li{display:grid;grid-template-columns:70px 28px minmax(0,1fr);gap:0 14px;align-items:start;padding:14px 0}
+.times .hh{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.02em;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.times .dot{width:18px;height:18px;border-radius:50%;margin:7px 0 0 5px;box-shadow:0 0 0 5px var(--sky);position:relative;z-index:1}
+.times .tx{font-size:17.5px}
+.times .tg{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:#fff;color:var(--ink-2)}
+
+/* ---------- tarjetas 3D */
+.playground{background:linear-gradient(180deg,var(--paper) 0%,#EAF0FB 100%)}
+.cards{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:64px;perspective:1100px}
+.tilt{--rx:0deg;--ry:0deg;--gx:50%;--gy:50%;position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s var(--ease);touch-action:pan-y;will-change:transform}
+.tilt.active{transition:transform .08s linear}
+.tilt .face{position:relative;border-radius:26px;background:#fff;box-shadow:0 1px 0 rgba(15,31,75,.04),0 30px 60px -30px rgba(15,31,75,.45);overflow:hidden;height:100%}
+.tilt .glare{position:absolute;inset:0;border-radius:26px;pointer-events:none;background:radial-gradient(circle at var(--gx) var(--gy),rgba(255,255,255,.55),rgba(255,255,255,0) 45%);mix-blend-mode:soft-light;opacity:0;transition:opacity .3s}
+.tilt.active .glare{opacity:1}
+.pop{transform:translateZ(40px)}
+.card-pad{padding:22px}
+.card-title{font-family:var(--display);font-weight:700;font-size:23px;letter-spacing:-.02em}
+.hint{font-size:14px;color:var(--muted);margin-top:16px;text-align:center}
+.bp-top{background:linear-gradient(135deg,#14275E,#3563FF);color:#fff;padding:20px 22px 22px}
+.bp-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bp-air{font-weight:600;font-size:14px;opacity:.9}
+.bp-code{font-family:var(--mono);font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:99px;background:rgba(255,255,255,.16);font-weight:700;font-size:13px;transition:background .3s,color .3s;white-space:nowrap}
+.pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.live{background:var(--yellow);color:var(--navy)}
+.pill.live i{animation:ping 1.2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(15,31,75,.5)}80%,100%{box-shadow:0 0 0 7px rgba(15,31,75,0)}}
+.route{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;margin-top:16px}
+.iata{font-family:var(--display);font-weight:800;font-size:52px;line-height:.9;letter-spacing:-.03em}
+.city{font-size:13px;opacity:.85;font-weight:600;margin-top:6px}
+.route .mid{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:600;padding-bottom:10px;opacity:.9}
+.route .mid .dash{width:64px;border-top:2px dashed rgba(255,255,255,.7)}
+.tear{position:relative;border-top:2px dashed var(--line);margin:0 18px}
+.tear::before,.tear::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:#EDF2FB}
+.tear::before{left:-31px}.tear::after{right:-31px}
+.bp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:16px 22px}
+.bp-grid .k{font-size:12px;color:var(--muted);font-weight:700}
+.bp-grid .v{font-family:var(--mono);font-weight:700;font-size:24px;letter-spacing:-.02em}
+.bp-grid .v.hl .cell-flap span{background:var(--yellow)}
+.bp-foot{padding:0 22px 22px;display:flex;gap:10px;align-items:center}
+.cell-flap{display:inline-flex;gap:2px}
+.cell-flap span{display:inline-grid;place-items:center;width:.86em;height:1.25em;background:#EEF3FB;border-radius:5px;position:relative}
+.cell-flap span::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(15,31,75,.12)}
+.cell-flap span.flip{animation:flip .09s linear}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.notif{position:absolute;left:16px;right:16px;top:-22px;z-index:5;background:var(--navy);color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;box-shadow:0 20px 40px -14px rgba(15,31,75,.7);transform:translateY(10px) translateZ(90px) scale(.96);opacity:0;pointer-events:none;transition:all .45s var(--spring)}
+.notif.show{opacity:1;transform:translateY(-14px) translateZ(90px) scale(1)}
+.notif b{color:var(--yellow)}
+.notif .dot{width:30px;height:30px;border-radius:10px;background:var(--blue);display:grid;place-items:center;flex:none}
+.idea-img{height:150px;position:relative;background:linear-gradient(160deg,#9FD4FF 0%,#5EA8F2 60%,#3E7FD8 100%);overflow:hidden}
+.idea-img svg{position:absolute;inset:0;width:100%;height:100%}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:99px;background:var(--sky);font-weight:600;font-size:13px;color:var(--ink-2)}
+.chip.gold{background:#FFF1CC;color:#8A5D00}
+.vote{display:flex;gap:8px;margin-top:18px}
+.vbtn{flex:1;min-height:48px;border-radius:14px;border:0;background:var(--sky);font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s,color .2s,transform .25s var(--spring)}
+.vbtn:active{transform:scale(.94)}
+.vbtn.on.up{background:var(--mint);color:#fff}
+.vbtn.on.down{background:var(--coral);color:#fff}
+.vbtn .n.bump{animation:bump .35s var(--spring);display:inline-block}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}
+.faces{display:flex;margin-top:16px;align-items:center;gap:10px}
+.faces .stack{display:flex}
+.av{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:700;font-size:12px;border:2px solid #fff;margin-left:-8px;transition:transform .35s var(--spring),opacity .25s}
+.av:first-child{margin-left:0}
+.av.out{transform:scale(0);opacity:0;width:0;margin-left:0;border-width:0}
+.meter{height:8px;border-radius:99px;background:var(--sky);overflow:hidden;margin-top:14px}
+.meter span{display:block;height:100%;background:var(--mint);border-radius:99px;transition:width .5s var(--ease)}
+.amount{font-family:var(--display);font-weight:800;font-size:44px;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--blue);margin:14px 0 6px;height:28px}
+.people{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pchip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 5px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:14px;transition:all .2s}
+.pchip .av{margin:0;width:28px;height:28px;border:0}
+.pchip[aria-pressed=false]{opacity:.45;border-style:dashed}
+.pchip.payer{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.settle{margin-top:16px;border-radius:16px;background:var(--sky);padding:12px 14px;font-size:14.5px}
+.settle div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.settle b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.small{font-size:13.5px;color:var(--muted)}
+
+/* ---------- tablero de funciones */
+.boardsec{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.boardsec::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1.2px,transparent 1.3px);background-size:26px 26px;pointer-events:none}
+.boardsec .wrap{position:relative}
+.boardsec .sec-head p{color:#B3C1E6}
+.departures{margin-top:52px;border-radius:26px;background:var(--navy-3);padding:8px;box-shadow:inset 0 0 0 1px #22356F,0 40px 80px -40px #000}
+.drow{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1.7fr) 120px;gap:20px;align-items:center;padding:20px 22px;border-radius:18px;transition:background .2s}
+.drow+.drow{border-top:1px solid #1B2B5C}
+.drow.head{color:#7F92C8;font-size:13px;font-weight:600;padding-top:12px;padding-bottom:12px}
+.drow .code{font-family:var(--mono);color:var(--yellow);font-weight:700;font-size:20px;letter-spacing:.04em}
+.drow .name{font-family:var(--display);font-weight:700;font-size:23px;letter-spacing:-.02em}
+.drow .desc{color:#B3C1E6;font-size:16px}
+.drow .st{font-weight:700;font-size:14px;color:var(--mint);display:flex;align-items:center;gap:8px}
+.drow .st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.drow:not(.head):hover{background:#10204D}
+
+/* ---------- planes */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:56px;align-items:stretch;max-width:900px}
+.adnote{display:flex;gap:10px;align-items:flex-start;background:var(--sky);border-radius:14px;padding:12px 14px;font-size:14.5px;color:var(--ink-2);margin:-8px 0 24px}
+.adbadge{flex:none;font-size:12px;font-weight:700;border:1.5px dashed #B9C6DE;border-radius:8px;padding:1px 7px;color:var(--muted);margin-top:2px}
+.fine2{font-size:14px;color:#B3C1E6;text-align:center;margin-top:12px}
+.tag{position:relative;background:#fff;border-radius:26px;padding:38px 28px 28px;box-shadow:0 1px 0 rgba(15,31,75,.04),0 24px 50px -30px rgba(15,31,75,.5),inset 0 0 0 1px #E6ECF6;display:flex;flex-direction:column}
+.tag::before{content:"";position:absolute;top:15px;left:50%;width:46px;height:10px;margin-left:-23px;border-radius:99px;background:var(--sky);box-shadow:inset 0 1px 2px rgba(15,31,75,.25)}
+.tag.feat{background:var(--navy);color:#fff;box-shadow:0 40px 70px -30px rgba(15,31,75,.8)}
+.tag.feat::before{background:var(--navy-3)}
+.tag h3{font-size:30px}
+.tag .price{font-family:var(--display);font-weight:800;font-size:46px;margin-top:12px;letter-spacing:-.03em}
+.tag .price small{font-family:var(--body);font-size:15px;font-weight:600;opacity:.7;letter-spacing:0}
+.tag ul{list-style:none;padding:0;margin:20px 0 28px;display:grid;gap:11px;font-size:16px}
+.tag li{display:flex;gap:10px}
+.tag li::before{content:"";flex:none;width:19px;height:19px;margin-top:3px;border-radius:6px;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat}
+.tag .btn{margin-top:auto}
+.tag .desc{color:var(--muted);margin-top:6px;font-size:15.5px}
+.tag.feat .desc{color:#B3C1E6}
+
+/* ---------- preguntas */
+.faq{background:var(--sky)}
+.faq .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+details{background:#fff;border-radius:20px;margin-bottom:12px;box-shadow:0 1px 0 rgba(15,31,75,.05);transition:box-shadow .25s}
+details[open]{box-shadow:0 24px 40px -28px rgba(15,31,75,.5)}
+summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:30px;height:30px;flex:none;border-radius:10px;background:var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F1F4B' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .3s var(--spring),background-color .2s}
+details[open] summary::after{transform:rotate(45deg);background-color:var(--yellow)}
+details p{padding:0 24px 22px;color:var(--ink-2)}
+
+/* ---------- cierre */
+.final{background:var(--yellow);padding:96px 0;position:relative;overflow:hidden}
+.final .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center}
+.final h2{font-size:clamp(42px,5.4vw,76px);font-weight:800}
+.final p{font-size:19px;margin-top:18px;max-width:30em;color:#3E3510}
+.final .ctas{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.final svg{width:100%;height:auto;overflow:visible}
+footer{background:var(--navy);color:#B3C1E6;padding:56px 0 26px;font-size:15px}
+footer a{text-decoration:none;color:#fff}
+footer a:hover{text-decoration:underline}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1.1fr);gap:32px}
+.fsub{margin-top:14px;max-width:24em}
+footer nav{display:flex;flex-direction:column;gap:9px}
+footer nav b{color:#7F92C8;font-size:13px;font-weight:600}
+.consumer{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.cbtn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:13px;background:#fff;color:var(--navy)!important;font-weight:700}
+.cbtn:first-child{background:var(--yellow)}
+.fdc{font-size:13.5px;color:#B3C1E6!important}
+.fbottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #22356F;margin-top:40px;padding-top:20px;font-size:13.5px}
+@media (max-width:1020px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:600px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- responsive */
+@media (max-width:1020px){
+  .hero .wrap,.chatgrid,.day,.faq .grid,.final .wrap{grid-template-columns:minmax(0,1fr)}
+  .stage{max-width:640px;margin:20px auto 0}
+  .cards{grid-template-columns:minmax(0,1fr);max-width:470px;margin-left:auto;margin-right:auto}
+  .plans{grid-template-columns:minmax(0,1fr);max-width:470px}
+  .nav nav{display:none}
+  .answer,.day-art{position:static}
+  .day-art{max-width:420px;width:100%;margin:0 auto}
+  .drow{grid-template-columns:74px minmax(0,1fr);gap:4px 14px}
+  .drow .desc{grid-column:2}
+  .drow .st,.drow.head{display:none}
+  .band{padding:80px 0}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .hero{padding-top:96px}
+  .hero .lead{font-size:18px}
+  .hero .ctas .btn{width:100%}
+  .stage{aspect-ratio:1/1.05}
+  .phone{width:60%;left:0}
+  .sc-cd,.sc-bp .h span:nth-child(2),.t2{display:none}
+  .sc-top .t{font-size:17px}
+  .sc-bp{top:30%}.sc-list{top:52%}
+  .t1{right:0;top:2%}.t2{right:-2%;top:44%}.t3{left:30%;bottom:0}
+  .toastc{font-size:12.5px;padding:8px 10px 8px 8px}
+  .toastc .ic{width:26px;height:26px}
+  .board{grid-template-columns:auto minmax(0,1fr) auto;font-size:12.5px;padding:12px 14px}
+  .board .hide-s{display:none}
+  .iata{font-size:44px}
+  .times::before{left:69px}
+  .times li{grid-template-columns:56px 28px minmax(0,1fr);gap:0 10px}
+  .times .hh{font-size:20px}
+  .msg .txt{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .plane-anim{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="/" class="logo"><img src="/app/icons/icon.svg" alt="">Rumbo</a>
+    <nav aria-label="Secciones">
+      <a href="#el-chat">Por qué Rumbo</a>
+      <a href="#un-dia">Un día de viaje</a>
+      <a href="#probalo">Probalo</a>
+      <a href="#planes">Planes</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a href="/app/login" class="btn btn-ghost btn-sm">Entrar</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <span class="cloud" style="width:120px;height:34px;left:6%;top:120px"></span>
+  <span class="cloud" style="width:90px;height:26px;right:12%;top:96px;opacity:.7"></span>
+  <div class="wrap">
+    <div>
+      <span class="kicker"><b>Nuevo</b> Vuelos en vivo para todo el grupo</span>
+      <h1>Menos mensajes en el grupo. Más viaje.</h1>
+      <p class="lead">Rumbo junta en un solo lugar los vuelos, el alojamiento, el itinerario, las ideas y las cuentas del viaje. Todos ven lo mismo, al día, incluso sin señal en el aeropuerto.</p>
+      <div class="ctas">
+        <a href="/app/login" class="btn btn-primary">
+          <svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+          Crear mi viaje con Google
+        </a>
+        <a href="#el-chat" class="btn btn-ghost">Ver cómo funciona</a>
+      </div>
+      <div class="trust">
+        <span><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Gratis para empezar</span>
+        <span><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>El grupo entra con un link</span>
+        <span><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i>Sin bajar nada de una tienda</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="layer dio" data-depth="10"><svg id="scene" viewBox="0 0 560 460"></svg></div>
+        <div class="layer phone" data-depth="26">
+          <div class="screen">
+            <span class="notch"></span>
+            <div class="sc-top">
+              <div style="font-size:9.5px;font-weight:700;opacity:.85">Tu próximo viaje</div>
+              <div class="t">Bariloche con amigos</div>
+              <div class="d">10 – 15 dic · 5 viajeros</div>
+              <div class="sc-cd"><span><b>12</b>días</span><span><b>5</b>noches</span><span><b>3</b>ideas</span></div>
+            </div>
+            <div class="sc-bp">
+              <div class="h"><span class="r">AEP</span><span style="font-size:9px;font-weight:700;background:var(--yellow);color:var(--navy);padding:2px 7px;border-radius:99px">Embarcando</span><span class="r">BRC</span></div>
+              <div class="g4"><div><div class="k">Sale</div><div class="v">08:45</div></div><div><div class="k">Term.</div><div class="v">A</div></div><div><div class="k">Puerta</div><div class="v"><span class="y">12</span></div></div><div><div class="k">Cinta</div><div class="v"><span class="y">2</span></div></div></div>
+            </div>
+            <div class="sc-list">
+              <div class="sc-row"><i style="background:#F2994A"></i><div><b>Remis al centro</b><span>11:15 · Aeropuerto → Cabaña</span></div></div>
+              <div class="sc-row"><i style="background:#8B5CF6"></i><div><b>Cabaña Los Coihues</b><span>Check-in 14:00 · 5 noches</span></div></div>
+            </div>
+            <div class="sc-nav"><i class="on"></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="layer toastc t1" data-depth="40"><span class="ic" style="background:var(--yellow);color:var(--navy)">12</span><span>Nueva puerta de embarque<small>AR1672 · antes era la 7</small></span></div>
+        <div class="layer toastc t2" data-depth="34"><span class="ic" style="background:var(--mint)">$</span><span>Sofi pagó la cena<small>$ 31.200 cada uno</small></span></div>
+        <div class="layer toastc t3" data-depth="46"><span class="ic" style="background:var(--blue)">4</span><span>Kayak ganó la votación<small>4 de 5 a favor</small></span></div>
+      </div>
+      <div class="board" aria-label="Tablero de partidas de ejemplo">
+        <span class="h">Vuelo</span><span class="h">Destino</span><span class="h">Sale</span><span class="h hide-s">Puerta</span><span class="h hide-s">Estado</span>
+        <span class="flap" data-flap="AR1672"></span><span class="flap" data-flap="BARILOCHE"></span><span class="flap" data-flap="08:45"></span><span class="flap hide-s" data-flap="12"></span><span class="st warn hide-s">Embarcando</span>
+        <span class="flap" data-flap="LA8011"></span><span class="flap" data-flap="CUSCO"></span><span class="flap" data-flap="10:45"></span><span class="flap hide-s" data-flap="04"></span><span class="st ok hide-s">A horario</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band chatsec" id="el-chat">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Si alguna vez organizaste un viaje con amigos, ya leíste estos mensajes.</h2>
+      <p>Las mismas preguntas, cincuenta veces, perdidas entre stickers y audios. Tocá una y mirá dónde queda resuelta en Rumbo.</p>
+    </div>
+    <div class="chatgrid">
+      <div class="chat">
+        <div class="chat-h"><span class="gav">🏔️</span><div><b>Bariloche 2026</b><span>Franco, Lucía, Martín, Sofi, Tomi</span></div></div>
+        <div id="msgs"></div>
+      </div>
+      <div class="answer" id="answer" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band daysec" id="un-dia">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Un día de viaje, sin preguntarle nada a nadie.</h2>
+      <p>Del despertador en Buenos Aires a la cena en la montaña: así acompaña Rumbo a un grupo de cinco el día que llegan a Bariloche.</p>
+    </div>
+    <div class="day">
+      <div class="day-art"><svg id="dayart" viewBox="0 0 420 420" role="img" aria-label="Ilustración isométrica de una cabaña de montaña con lago y kayak"></svg></div>
+      <ol class="times" id="times"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="band playground" id="probalo">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Probalo antes de crear tu cuenta.</h2>
+      <p>Tres piezas de la app, de verdad. Inclinalas con el mouse o el dedo, tocá los botones y jugá con los números.</p>
+    </div>
+    <div class="cards">
+
+      <!-- tarjeta de embarque -->
+      <div>
+        <div class="tilt" data-tilt>
+          <div class="notif" id="notif" role="status" aria-live="polite"><span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span><span id="notif-text">AR1672: cambió la puerta de embarque</span></div>
+          <div class="face">
+            <div class="bp-top">
+              <div class="bp-row"><span class="bp-air"><span class="bp-code">AR1672</span> · Aerolíneas Argentinas</span><span class="pill" id="bp-status"><i></i><span>Programado</span></span></div>
+              <div class="route pop">
+                <div><div class="iata">AEP</div><div class="city">Buenos Aires</div></div>
+                <div class="mid"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg><span class="dash"></span>2 h 20 min</div>
+                <div style="text-align:right"><div class="iata">BRC</div><div class="city">Bariloche</div></div>
+              </div>
+            </div>
+            <div class="bp-grid" style="padding-bottom:6px">
+              <div><div class="k">Sale</div><div class="v">08:10</div></div>
+              <div><div class="k">Llega</div><div class="v">10:30</div></div>
+              <div><div class="k">Asiento</div><div class="v">14A</div></div>
+              <div><div class="k">Reserva</div><div class="v" style="font-size:16px;padding-top:6px">QX7PLM</div></div>
+            </div>
+            <div class="tear" style="margin-top:10px"></div>
+            <div class="bp-grid pop">
+              <div><div class="k">Terminal</div><div class="v">A</div></div>
+              <div><div class="k">Puerta</div><div class="v hl"><span class="cell-flap" id="gate"></span></div></div>
+              <div><div class="k">Check-in</div><div class="v">20</div></div>
+              <div><div class="k">Cinta</div><div class="v hl"><span class="cell-flap" id="belt"></span></div></div>
+            </div>
+            <div class="bp-foot">
+              <button class="btn btn-primary btn-sm" id="gate-btn" style="flex:1">Simular cambio de puerta</button>
+            </div>
+            <div class="glare"></div>
+          </div>
+        </div>
+        <p class="hint">Rumbo sigue el vuelo y le avisa a todo el grupo cuando algo cambia.</p>
+      </div>
+
+      <!-- idea -->
+      <div>
+        <div class="tilt" data-tilt>
+          <div class="face">
+            <div class="idea-img" aria-hidden="true">
+              <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
+                <path d="M0 95 L70 40 L120 80 L170 30 L240 90 L300 50 L400 100 V150 H0Z" fill="#E8F1FF" opacity=".9"/>
+                <path d="M150 48 L170 30 L190 48 L180 44 L170 52 L160 44Z" fill="#fff"/>
+                <path d="M0 110 C80 100 160 120 240 108 S360 100 400 112 V150 H0Z" fill="#2E6FCB"/>
+                <path d="M190 118 l60 -6 l-8 10 z" fill="#FFC233"/><circle cx="222" cy="108" r="5" fill="#0F1F4B"/>
+                <path d="M200 112 l44 -4" stroke="#0F1F4B" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="card-pad">
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">Actividad</span><span class="chip gold" id="fav" hidden>Favorita del grupo</span></div>
+              <h3 class="card-title" style="margin-top:12px">Kayak en el lago Gutiérrez</h3>
+              <p class="small" style="margin-top:6px">Propuesta por Lucía · aprox. $ 35.000 por persona</p>
+              <div class="vote pop">
+                <button class="vbtn up" id="up" aria-pressed="false">Me suma <span class="n" id="upn">2</span></button>
+                <button class="vbtn down" id="down" aria-pressed="false">Paso <span class="n" id="downn">1</span></button>
+              </div>
+              <div class="meter"><span id="meter" style="width:40%"></span></div>
+              <div class="faces"><span class="stack" id="faces"></span><span class="small" id="faces-text">2 de 5 a favor</span></div>
+            </div>
+            <div class="glare"></div>
+          </div>
+        </div>
+        <p class="hint">Votá vos también: con 4 de 5 a favor, la idea gana.</p>
+      </div>
+
+      <!-- gastos -->
+      <div>
+        <div class="tilt" data-tilt>
+          <div class="face card-pad">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span class="chip">Cena en El Boliche</span></div>
+            <div class="amount pop" style="margin-top:16px" id="amount">$ 120.000</div>
+            <label class="small" for="range">Total de la cuenta</label>
+            <input type="range" id="range" min="20000" max="300000" step="5000" value="120000">
+            <div class="small">Pagó</div>
+            <div class="people" id="payers" role="radiogroup" aria-label="Quién pagó"></div>
+            <div class="small" style="margin-top:12px">Se divide entre</div>
+            <div class="people" id="people"></div>
+            <div class="settle pop" id="settle" aria-live="polite"></div>
+            <div class="glare"></div>
+          </div>
+        </div>
+        <p class="hint">Cambiá el total, quién pagó y entre quiénes se divide.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band boardsec" id="funciones">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Todo lo que viaja con ustedes.</h2>
+      <p>Funciona en el celular y en la compu. Se agrega a la pantalla de inicio como cualquier app y abre sin señal con lo último que viste.</p>
+    </div>
+    <div class="departures" role="table" aria-label="Funciones de Rumbo">
+      <div class="drow head" role="row"><span role="columnheader">Código</span><span role="columnheader">Función</span><span role="columnheader">Qué resuelve</span><span role="columnheader">Estado</span></div>
+      <div class="drow" role="row"><span class="code" role="cell">VUE</span><span class="name" role="cell">Vuelos en vivo</span><span class="desc" role="cell">Horario, terminal, puerta y cinta de equipaje se actualizan solos, y el grupo recibe cada cambio.</span><span class="st" role="cell">A bordo</span></div>
+      <div class="drow" role="row"><span class="code" role="cell">ITN</span><span class="name" role="cell">Itinerario</span><span class="desc" role="cell">Cada día con su hora local, reservas, teléfonos, links y un botón para llegar con el mapa.</span><span class="st" role="cell">A bordo</span></div>
+      <div class="drow" role="row"><span class="code" role="cell">MAP</span><span class="name" role="cell">Mapa del viaje</span><span class="desc" role="cell">Alojamientos, actividades, traslados y rutas de vuelo, todo sobre un mismo mapa.</span><span class="st" role="cell">A bordo</span></div>
+      <div class="drow" role="row"><span class="code" role="cell">IDE</span><span class="name" role="cell">Ideas y votos</span><span class="desc" role="cell">Proponen planes con link y precio, votan, y lo elegido pasa al itinerario en un toque.</span><span class="st" role="cell">A bordo</span></div>
+      <div class="drow" role="row"><span class="code" role="cell">GAS</span><span class="name" role="cell">Gastos compartidos</span><span class="desc" role="cell">Partes iguales, montos o proporciones, en cualquier moneda, con la menor cantidad de transferencias.</span><span class="st" role="cell">A bordo</span></div>
+      <div class="drow" role="row"><span class="code" role="cell">LST</span><span class="name" role="cell">Listas</span><span class="desc" role="cell">Equipaje, pendientes y quién lleva qué. Más listas personales que solo ves vos.</span><span class="st" role="cell">A bordo</span></div>
+      <div class="drow" role="row"><span class="code" role="cell">DOC</span><span class="name" role="cell">Documentos e info útil</span><span class="desc" role="cell">Pasajes, vouchers y seguros, la clave del Wi-Fi y los teléfonos de emergencia a mano.</span><span class="st" role="cell">A bordo</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="planes">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Dos planes. Uno es gratis.</h2>
+      <p>El plan es de quien organiza el viaje: si vos tenés Plus, nadie del grupo ve anuncios. El resto entra sin pagar, siempre.</p>
+    </div>
+    <div class="plans">
+      <div class="tag">
+        <h3>Gratis</h3><p class="desc">Para organizar el viaje sin pagar nada</p>
+        <div class="price">$ 0 <small>para siempre</small></div>
+        <ul><li>2 viajes en marcha a la vez</li><li>Hasta 8 personas por viaje</li><li>6 vuelos en vivo por mes</li><li>200 MB para pasajes y vouchers</li><li>Todas las funciones: itinerario, mapa, ideas, gastos y listas</li></ul>
+        <div class="adnote"><span class="adbadge">Anuncio</span><span>Con anuncios discretos: uno por pantalla como máximo, nunca en ventanas emergentes y los ocultás con un toque.</span></div>
+        <a href="/app/login" class="btn btn-ghost">Crear mi viaje gratis</a>
+      </div>
+      <div class="tag feat">
+        <h3>Plus</h3><p class="desc">Sin anuncios para todo el grupo y con lugar para todos tus viajes</p>
+        <div class="price">Pronto <small>precio a confirmar</small></div>
+        <ul><li>Viajes sin límite</li><li>Hasta 30 personas por viaje</li><li>60 vuelos en vivo por mes</li><li>5 GB para documentos</li><li>Sin anuncios en los viajes que organizás, para todos</li></ul>
+        <a href="/app/login" class="btn btn-yellow">Empezar gratis y pasar después</a>
+        <p class="fine2">Te das de baja cuando quieras, sin trámites.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band faq" id="preguntas">
+  <div class="wrap grid">
+    <div class="sec-head">
+      <h2>Preguntas que siempre aparecen.</h2>
+      <p>Y si te queda otra, escribinos desde la app. Los detalles están en los <a href="/terminos/">términos y condiciones</a>.</p>
+    </div>
+    <div>
+      <details open><summary>¿Todos tienen que instalar algo?</summary><p>No. El link de invitación abre Rumbo en el navegador. Si quieren, la agregan a la pantalla de inicio y queda como una app más, sin pasar por ninguna tienda.</p></details>
+      <details><summary>¿Funciona sin señal?</summary><p>Sí para consultar: la app guarda lo último que viste, así que el itinerario, los vuelos y los códigos de reserva se abren aunque estés en modo avión. Para cargar algo nuevo necesitás conexión.</p></details>
+      <details><summary>¿Cómo se entera Rumbo de los cambios del vuelo?</summary><p>Consulta el estado del vuelo en un servicio de datos de aviación. Lo revisa cada vez más seguido a medida que se acerca la salida, y cuando cambia la puerta, la terminal, la cinta o el horario, lo ven todos en las novedades del viaje.</p></details>
+      <details><summary>¿Quién puede ver nuestro viaje?</summary><p>Solo las personas que entran con tu link. Podés pausar el link, generar uno nuevo, dejar a alguien en «solo ver» o sacarlo del viaje cuando quieras.</p></details>
+      <details><summary>¿Y si mi abuela no tiene cuenta de Google?</summary><p>La sumás como integrante sin cuenta. No entra a la app, pero cuenta para dividir los gastos, para las listas y para los asientos del vuelo.</p></details>
+      <details><summary>¿Cómo son los anuncios del plan Gratis?</summary><p>Discretos y siempre marcados como «Anuncio»: como máximo uno por pantalla, nunca en ventanas emergentes ni dentro de vuelos o gastos, y los ocultás hasta el día siguiente con un toque. Se eligen por el destino del viaje y no le damos tus datos a ningún anunciante. Con Plus no hay anuncios para nadie del grupo.</p></details>
+      <details><summary>¿Sirve para viajes al exterior?</summary><p>Sí. Cada lugar del itinerario se muestra en su hora local, los vuelos internacionales también se siguen en vivo y los gastos se pueden cargar en cualquier moneda.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div>
+      <h2>¿A dónde se van este año?</h2>
+      <p>Creá el viaje en un minuto, mandá el link al grupo y que el chat vuelva a ser para mandar fotos.</p>
+      <div class="ctas"><a href="/app/login" class="btn btn-primary">Crear mi viaje con Google</a></div>
+    </div>
+    <svg id="finalart" viewBox="0 0 360 260" aria-hidden="true"></svg>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <a href="/" class="logo" style="color:#fff"><img src="/app/icons/icon.svg" alt="">Rumbo</a>
+      <p class="fsub">Viajes en grupo sin perderse en el chat. Hecho en Buenos Aires por <a href="https://corexit.tech">CoreX</a>.</p>
+    </div>
+    <nav aria-label="Producto"><b>Producto</b><a href="#el-chat">Por qué Rumbo</a><a href="#probalo">Probalo</a><a href="#planes">Planes</a><a href="/app/login">Entrar</a></nav>
+    <nav aria-label="Legales"><b>Legales</b><a href="/terminos/">Términos y condiciones</a><a href="/privacidad/">Política de privacidad</a><a href="/borrar-cuenta/">Borrar mi cuenta</a></nav>
+    <div class="consumer">
+      <a href="/arrepentimiento/" class="cbtn">Botón de arrepentimiento</a>
+      <a href="/baja/" class="cbtn">Botón de baja</a>
+      <a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor" class="fdc" rel="noopener">Defensa de las y los consumidores. Para reclamos ingrese aquí</a>
+    </div>
+  </div>
+  <div class="wrap fbottom"><span>© 2026 CoreX</span><span>Los datos de vuelos son informativos: confirmá siempre con tu aerolínea.</span></div>
+</footer>
+
+<script>
+(() => {
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+const NS = 'http://www.w3.org/2000/svg'
+const el = (tag, attrs = {}, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n }
+
+/* ============ renderer isométrico en vóxeles ============ */
+const M = {
+  grass: ['#8BE09B', '#5BC277', '#45A862'], sand: ['#FFE6A8', '#F3C978', '#DDB05F'], concrete: ['#F1F5FC', '#CBD5E8', '#AEBBD6'],
+  glass: ['#9DBBFF', '#6B90F5', '#4F74DD'], navy: ['#2B3F7C', '#1C2D5E', '#14234B'], yellow: ['#FFD35C', '#F2B21E', '#D99A08'],
+  coral: ['#FF8A93', '#F0616D', '#D44A57'], white: ['#FFFFFF', '#E4EAF6', '#CCD6EA'], tree: ['#3FCB83', '#28A766', '#1E8C55'],
+  trunk: ['#C08B5C', '#9C6B42', '#835836'], rock: ['#D4DCEC', '#A6B3CD', '#8796B6'], snow: ['#FFFFFF', '#EAF0FA', '#D5DEEE'],
+  water: ['#7FB2FF', '#5B93EA', '#4A7FD4'], mint: ['#5FE0BD', '#22BE93', '#169F7B'], blue: ['#5C82FF', '#3563FF', '#2448D8'],
+}
+function iso(svg, s, ox, oy) {
+  const P = (x, y, z) => [((x - y) * 0.866 * s + ox).toFixed(1), ((x + y) * 0.5 * s - z * s + oy).toFixed(1)].join(',')
+  const poly = (pts, fill, g) => el('polygon', { points: pts.map((p) => P(...p)).join(' '), fill, 'stroke-linejoin': 'round' }, g)
+  const items = []
+  const box = (x, y, z, w, d, h, mat, extra) => items.push({ x, y, z, w, d, h, mat, extra })
+  const draw = (layer) => {
+    items.sort((a, b) => (a.x + a.w + a.y + a.d) - (b.x + b.w + b.y + b.d) || a.z - b.z)
+    for (const b of items) {
+      const g = el('g', {}, layer)
+      const [t, l, r] = M[b.mat] || b.mat
+      const { x, y, z, w, d, h } = b
+      poly([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]], l, g)
+      poly([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]], r, g)
+      poly([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], t, g)
+      if (b.extra) b.extra(g, b)
+    }
+    items.length = 0
+  }
+  return { P, poly, box, draw }
+}
+function windows(rows, cols, mat = 'glass') {
+  return (g, b, R) => {
+    const [, l, r] = M[mat]
+    const { x, y, z, w, d, h } = b
+    const r2 = scene.R
+    for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++) {
+      const zz = z + 0.35 + i * ((h - 0.5) / rows), wh = (h - 0.5) / rows * 0.55
+      const xx = x + 0.2 + j * ((w - 0.3) / cols), ww = (w - 0.3) / cols * 0.6
+      r2.poly([[xx, y + d + .01, zz], [xx + ww, y + d + .01, zz], [xx + ww, y + d + .01, zz + wh], [xx, y + d + .01, zz + wh]], l, g)
+      const yy = y + 0.2 + j * ((d - 0.3) / cols), dd = (d - 0.3) / cols * 0.6
+      r2.poly([[x + w + .01, yy, zz], [x + w + .01, yy + dd, zz], [x + w + .01, yy + dd, zz + wh], [x + w + .01, yy, zz + wh]], r, g)
+    }
+  }
+}
+const scene = {}
+function tree(R, x, y, z = 1, k = 1) { R.box(x + .3 * k, y + .3 * k, z, .3 * k, .3 * k, .45 * k, 'trunk'); R.box(x, y, z + .45 * k, .9 * k, .9 * k, .7 * k, 'tree'); R.box(x + .2 * k, y + .2 * k, z + 1.15 * k, .5 * k, .5 * k, .4 * k, 'tree') }
+
+function hero() {
+  const svg = document.getElementById('scene')
+  const R = iso(svg, 21, 262, 128); scene.R = R
+  // agua
+  const water = el('g', {}, svg)
+  R.poly([[-3, -3, 0], [17, -3, 0], [17, 13, 0], [-3, 13, 0]], '#CFE0FF', water)
+  for (let i = 0; i < 5; i++) el('path', { d: `M ${R.P(-1 + i * 4, 11.5, 0)} l 14 -7 l 14 7`, stroke: '#fff', 'stroke-width': 2, fill: 'none', opacity: .7, 'stroke-linecap': 'round' }, water)
+  const base = el('g', {}, svg)
+  R.box(0, 0, 0, 14, 10, .7, 'sand'); R.draw(base)
+  R.box(.5, .5, .7, 13, 9, .3, 'grass'); R.draw(base)
+  // pista
+  const ground = el('g', {}, svg)
+  R.box(1, 1, 1, 8.5, 1.7, .04, 'navy'); R.draw(ground)
+  for (let i = 0; i < 7; i++) R.box(1.5 + i * 1.15, 1.77, 1.04, .6, .16, .01, 'yellow')
+  R.box(1.4, 6.3, 1, 11.5, .9, .03, 'concrete')
+  R.box(9.3, 7.4, 1, 2.2, 1.3, .03, 'water')
+  R.draw(ground)
+  const objs = el('g', {}, svg)
+  R.box(1.4, 3.3, 1, 4.2, 2.1, .45, 'concrete')
+  R.box(1.4, 3.3, 1.45, 4.2, 2.1, .65, 'glass')
+  R.box(1.2, 3.1, 2.1, 4.6, 2.5, .16, 'white')
+  R.box(6.5, 3.7, 1, .8, .8, 2.7, 'white')
+  R.box(6.3, 3.5, 3.7, 1.2, 1.2, .55, 'glass')
+  R.box(6.25, 3.45, 4.25, 1.3, 1.3, .14, 'navy')
+  R.box(9.2, 4.2, 1, 2.2, 2, 3.4, 'white', windows(4, 3))
+  R.box(9.05, 4.05, 4.4, 2.5, 2.3, .28, 'coral')
+  R.box(10.2, .9, 1, 3.3, 2.8, .9, 'rock'); R.box(10.55, 1.25, 1.9, 2.6, 2.1, .85, 'rock'); R.box(10.95, 1.6, 2.75, 1.8, 1.4, .75, 'rock'); R.box(11.3, 1.9, 3.5, 1.1, .9, .5, 'snow')
+  R.box(3.2, 6.45, 1.03, 1.9, .65, .62, 'yellow', windows(1, 3, 'navy'))
+  tree(R, 7.8, 7.3); tree(R, 1.2, 7.4, 1, 1.1); tree(R, 12.3, 7.2); tree(R, 8.3, 5.4, 1, .8); tree(R, 4.9, 7.6, 1, .8); tree(R, 12.4, 4.6, 1, .9)
+  R.draw(objs)
+
+  // carteles flotantes
+  const pin = (x, y, z, text, color) => {
+    const [px, py] = R.P(x, y, z).split(',').map(Number)
+    const g = el('g', { transform: `translate(${px} ${py})` }, svg)
+    const w = text.length * 8.6 + 24
+    el('path', { d: `M ${-w / 2} -40 h ${w} a 10 10 0 0 1 10 10 v 10 a 10 10 0 0 1 -10 10 h ${-w / 2 + 8} l -8 9 l -8 -9 h ${-w / 2 + 8} a 10 10 0 0 1 -10 -10 v -10 a 10 10 0 0 1 10 -10 z`, fill: color }, g)
+    el('text', { x: 0, y: -24, 'text-anchor': 'middle', 'font-family': 'Instrument Sans, sans-serif', 'font-weight': 700, 'font-size': 14, fill: color === '#FFC233' ? '#0F1F4B' : '#fff' }, g).textContent = text
+  }
+
+  // ruta y avión
+  const [ax, ay] = R.P(9.5, 1.8, 1.2).split(',').map(Number)
+  const d = `M -30 40 C 90 -30, 260 -40, ${ax + 60} ${ay - 120} S ${ax + 20} ${ay - 20}, ${ax} ${ay}`
+  el('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 3, 'stroke-dasharray': '2 11', 'stroke-linecap': 'round', opacity: .95 }, svg)
+  const plane = el('g', { class: 'plane-anim' }, svg)
+  const body = el('g', {}, plane)
+  el('path', { d: 'M -16 0 L 14 -2 Q 22 0 14 2 Z', fill: '#fff', stroke: '#0F1F4B', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, body)
+  el('path', { d: 'M 0 -1 L -6 -14 L -1 -14 L 8 -1 Z M 0 1 L -6 14 L -1 14 L 8 1 Z M -14 -1 L -18 -7 L -15 -7 L -9 -1 Z', fill: '#3563FF' }, body)
+  if (!reduce) {
+    const anim = el('animateMotion', { dur: '9s', repeatCount: 'indefinite', rotate: 'auto', path: d, keyPoints: '0;1', keyTimes: '0;1', calcMode: 'spline', keySplines: '.45 0 .25 1' }, plane)
+  } else plane.setAttribute('transform', `translate(${ax + 40} ${ay - 110})`)
+}
+
+function dayArt() {
+  const svg = document.getElementById('dayart')
+  const R = iso(svg, 24, 210, 150); scene.R = R
+  const g0 = el('g', {}, svg)
+  R.box(0, 0, 0, 9, 9, .7, 'sand'); R.draw(g0)
+  R.box(.3, .3, .7, 8.4, 8.4, .25, 'grass'); R.draw(g0)
+  const g1 = el('g', {}, svg)
+  R.box(.3, 4.8, .95, 4.6, 3.9, .02, 'water'); R.draw(g1)
+  el('path', { d: `M ${R.P(1.2, 6.4, 1)} l 14 -7 l 14 7 M ${R.P(2.6, 7.6, 1)} l 14 -7 l 14 7`, stroke: '#fff', 'stroke-width': 2, fill: 'none', opacity: .8, 'stroke-linecap': 'round' }, svg)
+  const g2 = el('g', {}, svg)
+  R.box(2.2, 6.1, .97, 1.8, .45, .18, 'yellow'); R.box(2.9, 6.15, 1.15, .35, .35, .35, ['#FF8A93', '#F0616D', '#D44A57'])
+  R.box(5.2, 1.2, .95, 3, 2.6, 1.6, ['#E7B07A', '#C98D56', '#B07743'], windows(2, 2, 'glass'))
+  R.box(5.0, 1.0, 2.55, 3.4, 3.0, .35, 'navy'); R.box(5.4, 1.4, 2.9, 2.6, 2.2, .3, 'navy'); R.box(5.8, 1.8, 3.2, 1.8, 1.4, .25, 'navy')
+  R.box(7.4, 1.5, 3.2, .45, .45, .7, 'rock')
+  R.box(.6, .6, .95, 2.8, 2.6, 1.3, 'rock'); R.box(1, 1, 2.25, 2, 1.8, 1.1, 'rock'); R.box(1.4, 1.35, 3.35, 1.2, 1.1, .9, 'rock'); R.box(1.65, 1.55, 4.25, .7, .6, .45, 'snow')
+  tree(R, 4.6, 4.2, .95, 1); tree(R, 7.4, 4.6, .95, 1.1); tree(R, 6.4, 6.6, .95, .9); tree(R, 3.6, 3.4, .95, .8); tree(R, 8, 7.4, .95, .8)
+  R.box(5.6, 4.1, .96, .6, 1.8, .02, 'concrete')
+  R.draw(g2)
+  // sol
+  el('circle', { cx: 360, cy: 40, r: 26, fill: '#FFC233' }, svg)
+  el('circle', { cx: 360, cy: 40, r: 40, fill: '#FFC233', opacity: .2 }, svg)
+}
+
+function finalArt() {
+  const svg = document.getElementById('finalart')
+  const R = iso(svg, 17, 180, 120); scene.R = R
+  const g = el('g', {}, svg)
+  R.box(0, 0, 0, 7, 5, .5, 'sand'); R.draw(g)
+  R.box(.3, .3, .5, 6.4, 4.4, .2, 'grass'); R.draw(g)
+  const g2 = el('g', {}, svg)
+  R.box(.7, .8, .7, 4.6, 1, .03, 'navy')
+  for (let i = 0; i < 4; i++) R.box(1 + i * 1.1, 1.22, .73, .5, .14, .01, 'yellow')
+  R.box(1, 2.6, .7, 2.4, 1.4, .9, 'white', windows(1, 3))
+  R.box(4.4, 2.8, .7, .6, .6, 2, 'white'); R.box(4.2, 2.6, 2.7, 1, 1, .45, 'glass')
+  tree(R, 5.8, 3.6, .7, .9); tree(R, .6, 3.8, .7, .8)
+  R.draw(g2)
+  const plane = el('g', { transform: 'translate(250 34) rotate(-14) scale(1.8)' }, svg)
+  el('path', { d: 'M -16 0 L 14 -2 Q 22 0 14 2 Z', fill: '#fff', stroke: '#0F1F4B', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }, plane)
+  el('path', { d: 'M 0 -1 L -6 -14 L -1 -14 L 8 -1 Z M 0 1 L -6 14 L -1 14 L 8 1 Z M -14 -1 L -18 -7 L -15 -7 L -9 -1 Z', fill: '#0F1F4B' }, plane)
+  el('path', { d: 'M 20 120 C 80 40, 160 30, 222 46', fill: 'none', stroke: '#0F1F4B', 'stroke-width': 3, 'stroke-dasharray': '2 10', 'stroke-linecap': 'round', opacity: .5 }, svg)
+}
+
+const AV = { Franco: '#FF5A67', Lucía: '#3563FF', Martín: '#14B88F', Sofi: '#8B5CF6', Tomi: '#F2994A' }
+const CHAT = [
+  { who: 'Martín', hr: '09:12', txt: '¿Alguien tiene el código de la reserva de la cabaña?', lbl: 'Itinerario', h: 'La reserva está en el itinerario, con todo lo que hace falta.', p: 'Código, horario de check-in, teléfono de la anfitriona y cómo llegar. Se copia con un toque.',
+    card: `<div class="ahead"><span class="ic" style="background:#8B5CF6">H</span><div><b>Cabaña Los Coihues</b><span>Alojamiento · 5 noches</span></div></div><div class="arow"><span>Reserva</span><b><span class="rc">HMX4QA2</span></b></div><div class="arow"><span>Check-in</span><b>mié 10 dic, 14:00</b></div><div class="arow"><span>Llave</span><b>caja con código 2580</b></div><div class="arow"><span>Anfitriona</span><b>Carla</b></div>` },
+  { who: 'Sofi', hr: '09:14', txt: '¿El vuelo sale 8:10 u 8:40? 😅', lbl: 'Vuelos en vivo', h: 'El vuelo se actualiza solo, y avisa a todos.', p: 'Rumbo sigue el vuelo: horario estimado, terminal, puerta de embarque y cinta de equipaje.',
+    card: `<div class="ahead"><span class="ic" style="background:#3563FF">✈</span><div><b>AR1672 · AEP → BRC</b><span>Demorado 35 minutos</span></div></div><div class="arow"><span>Sale</span><b>08:45 <s style="color:#7D89A6;font-weight:500">08:10</s></b></div><div class="arow"><span>Puerta</span><b><span class="sign">12</span></b></div><div class="arow"><span>Cinta</span><b><span class="sign">2</span></b></div>` },
+  { who: 'Tomi', hr: '10:03', txt: '¿Al final cuánto te debo?', lbl: 'Gastos compartidos', h: 'Las cuentas quedan claras, sin planilla.', p: 'Cada uno carga lo que pagó y Rumbo calcula los saldos con la menor cantidad de transferencias.',
+    card: `<div class="ahead"><span class="ic" style="background:#14B88F">$</span><div><b>Para quedar a mano</b><span>3 transferencias en vez de 8</span></div></div><div class="arow"><span>Tomi → Franco</span><b>$ 126.100</b></div><div class="arow"><span>Martín → Franco</span><b>$ 116.767</b></div><div class="arow"><span>Lucía → Sofi</span><b>$ 30.900</b></div>` },
+  { who: 'Lucía', hr: '10:20', txt: 'Propongo kayak el martes, ¿quién se prende?', lbl: 'Ideas y votos', h: 'Las ideas se votan y la ganadora pasa al itinerario.', p: 'Con link, lugar y precio aproximado. Nadie tiene que contar pulgares en el chat.',
+    card: `<div class="ahead"><span class="ic" style="background:#FFC233;color:#0F1F4B">★</span><div><b>Kayak en el lago Gutiérrez</b><span>Propuesta por Lucía</span></div></div><div class="arow"><span>A favor</span><b>4 de 5</b></div><div class="arow"><span>Costo aprox.</span><b>$ 35.000 c/u</b></div><div class="arow"><span>Estado</span><b style="color:#14B88F">En el itinerario, martes 10:00</b></div>` },
+  { who: 'Franco', hr: '11:47', txt: '¿Quién llevaba el parlante?', lbl: 'Listas', h: 'Las listas dicen quién lleva qué.', p: 'Equipaje del grupo, pendientes antes de salir y listas personales que solo ves vos.',
+    card: `<div class="ahead"><span class="ic" style="background:#F2994A">✓</span><div><b>Equipaje del grupo</b><span>4 de 6 listos</span></div></div><div class="arow"><span>Parlante</span><b>Martín ✓</b></div><div class="arow"><span>Mate y termo</span><b>Franco ✓</b></div><div class="arow"><span>Juegos de mesa</span><b>Sofi</b></div>` },
+  { who: 'Martín', hr: '15:02', txt: 'Pasen la clave del wifi porfa', lbl: 'Info útil', h: 'La info importante queda fijada para todos.', p: 'Wi-Fi, teléfonos de emergencia, seguro de viaje, dónde cambiar plata. Disponible sin señal.',
+    card: `<div class="ahead"><span class="ic" style="background:#0F1F4B">i</span><div><b>Wi-Fi de la cabaña</b><span>Fijado en el resumen</span></div></div><div class="arow"><span>Red</span><b><span class="rc">Coihues_5G</span></b></div><div class="arow"><span>Clave</span><b><span class="rc">lago2026</span></b></div>` },
+]
+function chat() {
+  const msgs = document.getElementById('msgs'), ans = document.getElementById('answer')
+  msgs.innerHTML = CHAT.map((m, i) => `<button class="msg" data-i="${i}" aria-pressed="false"><span class="who" style="color:${AV[m.who]}">${m.who}</span><span class="txt">${m.txt}</span><span class="hr">${m.hr}</span></button>`).join('')
+  const show = (i) => {
+    const m = CHAT[i]
+    msgs.querySelectorAll('.msg').forEach((b) => b.setAttribute('aria-pressed', b.dataset.i == i))
+    ans.innerHTML = `<div class="lbl">${m.lbl}</div><h3>${m.h}</h3><p class="x">${m.p}</p><div class="acard">${m.card}</div>`
+  }
+  msgs.addEventListener('click', (e) => { const b = e.target.closest('.msg'); if (b) show(+b.dataset.i) })
+  show(1)
+}
+
+const DAY = [
+  ['06:40', 'Suena el despertador y ya está el aviso: la puerta de embarque cambió de la 7 a la 12.', 'Vuelos', '#3563FF'],
+  ['08:45', 'El vuelo sale con 35 minutos de demora. Nadie llama a nadie para preguntar.', 'Vuelos', '#3563FF'],
+  ['11:05', 'Aterrizan. Las valijas salen por la cinta 2 y el teléfono del remis está en el itinerario.', 'Itinerario', '#F2994A'],
+  ['14:00', 'Check-in en la cabaña: el código de la caja de llaves está en la reserva.', 'Alojamiento', '#8B5CF6'],
+  ['16:30', 'En el cerro no hay señal, pero la app abre igual con todo lo del día.', 'Sin señal', '#0F1F4B'],
+  ['21:30', 'Sofi paga la cena y la divide entre cinco antes del postre.', 'Gastos', '#14B88F'],
+  ['23:10', 'Votan el plan de mañana desde el sillón. Gana el kayak, 4 a 1.', 'Ideas', '#FFC233'],
+]
+function dayList() {
+  document.getElementById('times').innerHTML = DAY.map(([h, t, tag, c]) => `<li><span class="hh">${h}</span><span class="dot" style="background:${c}"></span><div><div class="tx">${t}</div><span class="tg">${tag}</span></div></li>`).join('')
+}
+
+function parallax() {
+  const stage = document.getElementById('stage')
+  if (reduce || !matchMedia('(pointer: fine)').matches) return
+  const layers = [...stage.querySelectorAll('[data-depth]')]
+  const hero = document.getElementById('hero')
+  hero.addEventListener('pointermove', (e) => {
+    const r = hero.getBoundingClientRect()
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5
+    for (const l of layers) { const d = +l.dataset.depth; l.style.translate = `${-x * d}px ${-y * d}px` }
+  })
+  hero.addEventListener('pointerleave', () => layers.forEach((l) => (l.style.translate = '0 0')))
+}
+
+/* ============ split-flap ============ */
+const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:'
+function flapInto(node, text, delay = 0) {
+  node.innerHTML = ''
+  const spans = [...text].map((ch) => { const s = document.createElement('span'); s.textContent = reduce ? ch : ' '; node.appendChild(s); return s })
+  if (reduce) return
+  spans.forEach((s, i) => {
+    let n = 0; const total = 6 + i * 2 + Math.floor(Math.random() * 4)
+    setTimeout(function tick() {
+      if (n++ >= total) { s.textContent = text[i]; s.classList.remove('flip'); return }
+      s.textContent = text[i] === ' ' ? ' ' : CHARS[Math.floor(Math.random() * CHARS.length)]
+      s.classList.remove('flip'); void s.offsetWidth; s.classList.add('flip')
+      setTimeout(tick, 55)
+    }, delay)
+  })
+}
+
+/* ============ tarjetas 3D ============ */
+function tilt(card) {
+  const max = 10
+  const move = (e) => {
+    const r = card.getBoundingClientRect()
+    const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height
+    card.style.setProperty('--ry', `${(px - .5) * 2 * max}deg`)
+    card.style.setProperty('--rx', `${(.5 - py) * 2 * max}deg`)
+    card.style.setProperty('--gx', `${px * 100}%`); card.style.setProperty('--gy', `${py * 100}%`)
+  }
+  card.addEventListener('pointerenter', () => card.classList.add('active'))
+  card.addEventListener('pointermove', move)
+  card.addEventListener('pointerleave', () => { card.classList.remove('active'); card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg') })
+}
+
+function boardingPass() {
+  const gate = document.getElementById('gate'), belt = document.getElementById('belt')
+  flapInto(gate, '7'); flapInto(belt, '—')
+  const notif = document.getElementById('notif'), text = document.getElementById('notif-text'), status = document.getElementById('bp-status')
+  const gates = ['12', '4', '9', '15', '7']
+  let i = 0, t
+  document.getElementById('gate-btn').addEventListener('click', () => {
+    const old = gate.textContent, next = gates[i++ % gates.length]
+    flapInto(gate, next)
+    if (i === 2) flapInto(belt, '3', 200)
+    status.classList.add('live'); status.querySelector('span').textContent = 'Embarcando'
+    text.innerHTML = `AR1672 · nueva puerta de embarque: <b>${old} → ${next}</b>`
+    notif.classList.add('show'); clearTimeout(t); t = setTimeout(() => notif.classList.remove('show'), 3200)
+  })
+}
+
+const PEOPLE = [['Franco', '#FF5A67'], ['Lucía', '#3563FF'], ['Martín', '#14B88F'], ['Sofi', '#8B5CF6'], ['Tomi', '#F2994A']]
+function idea() {
+  const up = document.getElementById('up'), down = document.getElementById('down')
+  const upn = document.getElementById('upn'), downn = document.getElementById('downn')
+  const faces = document.getElementById('faces'), facesText = document.getElementById('faces-text'), meter = document.getElementById('meter'), fav = document.getElementById('fav')
+  const base = { up: ['Lucía', 'Martín'], down: ['Tomi'] }
+  const extra = ['Sofi']
+  let mine = 0
+  faces.innerHTML = PEOPLE.map(([n, c]) => `<span class="av" data-n="${n}" style="background:${c}" title="${n}">${n[0]}</span>`).join('')
+  const render = () => {
+    const ups = [...base.up, ...(mine === 1 ? ['Franco'] : []), ...(mine === 1 ? extra : [])]
+    const downs = [...base.down, ...(mine === -1 ? ['Franco'] : [])]
+    const set = (node, v) => { if (node.textContent !== String(v)) { node.textContent = v; node.classList.remove('bump'); void node.offsetWidth; node.classList.add('bump') } }
+    set(upn, ups.length); set(downn, downs.length)
+    up.classList.toggle('on', mine === 1); down.classList.toggle('on', mine === -1)
+    up.setAttribute('aria-pressed', mine === 1); down.setAttribute('aria-pressed', mine === -1)
+    faces.querySelectorAll('.av').forEach((a) => a.classList.toggle('out', !ups.includes(a.dataset.n)))
+    facesText.textContent = `${ups.length} de 5 a favor`
+    meter.style.width = `${ups.length / 5 * 100}%`
+    fav.hidden = ups.length < 4
+  }
+  up.addEventListener('click', () => { mine = mine === 1 ? 0 : 1; render() })
+  down.addEventListener('click', () => { mine = mine === -1 ? 0 : -1; render() })
+  render()
+}
+
+function expenses() {
+  const range = document.getElementById('range'), amount = document.getElementById('amount'), peopleEl = document.getElementById('people'), payersEl = document.getElementById('payers'), settle = document.getElementById('settle')
+  const fmt = (n) => '$ ' + Math.round(n).toLocaleString('es-AR')
+  const on = new Set(['Franco', 'Lucía', 'Martín', 'Sofi']); let payer = 'Sofi'; let shown = 120000; let raf
+  const chip = (n, c, attr) => `<button class="pchip" data-n="${n}" ${attr}><span class="av" style="background:${c}">${n[0]}</span>${n}</button>`
+  payersEl.innerHTML = PEOPLE.slice(0, 4).map(([n, c]) => chip(n, c, 'role="radio" aria-checked="false"')).join('')
+  peopleEl.innerHTML = PEOPLE.map(([n, c]) => chip(n, c, 'aria-pressed="true"')).join('')
+  payersEl.addEventListener('click', (e) => { const b = e.target.closest('.pchip'); if (!b) return; payer = b.dataset.n; on.add(payer); render() })
+  peopleEl.addEventListener('click', (e) => {
+    const b = e.target.closest('.pchip'); if (!b) return
+    const n = b.dataset.n
+    if (on.has(n)) { if (on.size > 1) on.delete(n) } else on.add(n)
+    render()
+  })
+  const animateTo = (target) => {
+    cancelAnimationFrame(raf)
+    if (reduce) { shown = target; amount.textContent = fmt(target); return }
+    const from = shown, t0 = performance.now()
+    const step = (t) => { const k = Math.min(1, (t - t0) / 380); const e = 1 - Math.pow(1 - k, 3); shown = from + (target - from) * e; amount.textContent = fmt(shown); if (k < 1) raf = requestAnimationFrame(step) }
+    raf = requestAnimationFrame(step)
+  }
+  const render = () => {
+    const total = +range.value
+    animateTo(total)
+    payersEl.querySelectorAll('.pchip').forEach((b) => { const sel = b.dataset.n === payer; b.setAttribute('aria-checked', sel); b.classList.toggle('payer', sel); b.setAttribute('aria-pressed', 'true') })
+    peopleEl.querySelectorAll('.pchip').forEach((b) => b.setAttribute('aria-pressed', on.has(b.dataset.n)))
+    const each = total / on.size
+    const debtors = [...on].filter((p) => p !== payer)
+    const payerShare = on.has(payer) ? each : 0
+    settle.innerHTML = `<div><span>A cada uno le toca</span><b>${fmt(each)}</b></div>` +
+      debtors.map((p) => `<div><span>${p} le pasa a ${payer}</span><b>${fmt(each)}</b></div>`).join('') +
+      (payerShare ? '' : `<div><span>${payer} no participa: recupera todo</span><b>${fmt(total)}</b></div>`)
+  }
+  range.addEventListener('input', render)
+  render()
+}
+
+/* ============ arranque ============ */
+hero(); dayArt(); finalArt(); chat(); dayList(); parallax()
+requestAnimationFrame(() => document.getElementById('stage').classList.add('ready'))
+document.querySelectorAll('[data-flap]').forEach((n, i) => flapInto(n, n.dataset.flap, 250 + i * 60))
+document.querySelectorAll('[data-tilt]').forEach(tilt)
+boardingPass(); idea(); expenses()
+const nav = document.getElementById('nav')
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true })
+})()
+</script>
+</body>
+</html>

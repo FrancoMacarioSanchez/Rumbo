@@ -1,0 +1,61 @@
+{% extends "legal/base.html" %}
+{% block title %}Política de privacidad{% endblock %}
+{% block content %}
+<h1>Política de privacidad</h1>
+<p class="upd">Última actualización: {{ legal.actualizado }}</p>
+
+<div class="resumen">
+  <p><b>En pocas palabras</b></p>
+  <ul>
+    <li>Usamos tus datos solo para que {{ app_name }} funcione para vos y tu grupo.</li>
+    <li>No vendemos tus datos ni se los damos a anunciantes.</li>
+    <li>Podés ver, corregir o borrar tus datos cuando quieras.</li>
+  </ul>
+</div>
+
+<h2>1. Responsable</h2>
+<p>El responsable de la base de datos es {{ legal.razon_social|default:"CoreX" }}{% if legal.cuit %}, CUIT {{ legal.cuit }}{% endif %}{% if legal.domicilio %}, con domicilio en {{ legal.domicilio }}{% endif %}. Contacto: {% if legal.email %}<a href="mailto:{{ legal.email }}">{{ legal.email }}</a>{% else %}el email que figura en esta página{% endif %}. Tratamos los datos de acuerdo con la Ley de Protección de Datos Personales N.° 25.326.</p>
+
+<h2>2. Qué datos usamos</h2>
+<ul>
+  <li><b>De tu cuenta de Google:</b> nombre, email y foto de perfil. No accedemos a tus contactos, tu correo ni tus archivos de Google.</li>
+  <li><b>Lo que cargás:</b> viajes, eventos, vuelos, alojamientos, ideas, votos, gastos, listas, notas y documentos, y los nombres de integrantes sin cuenta que sumes.</li>
+  <li><b>Datos técnicos:</b> cookies de sesión (para que no tengas que iniciar sesión a cada rato y para proteger los formularios), en el plan Gratis las cookies de Google AdSense que se explican más abajo, y registros básicos del servidor como fecha, hora y dirección IP, para seguridad.</li>
+  <li><b>Pagos:</b> si contratás Plus, el proveedor de pagos procesa tu tarjeta. Nosotros solo recibimos el estado del pago.</li>
+</ul>
+
+<h2>3. Para qué los usamos</h2>
+<ul>
+  <li>Para prestar el servicio: mostrarle el viaje a tu grupo, seguir los vuelos que cargues, calcular gastos y enviarte avisos.</li>
+  <li>Para mostrar anuncios en el plan Gratis, elegidos por el contexto del viaje (por ejemplo, el destino) y no por tu perfil personal.</li>
+  <li>Para atender consultas, pedidos de baja o arrepentimiento, y para cumplir obligaciones legales.</li>
+  <li>Para mejorar el servicio con estadísticas agregadas que no te identifican.</li>
+</ul>
+
+<h2>4. Con quién los compartimos</h2>
+<ul>
+  <li><b>Con tu grupo:</b> los integrantes de cada viaje ven tu nombre, tu foto y lo que cargás en ese viaje.</li>
+  <li><b>Con proveedores que nos ayudan a prestar el servicio</b>, solo con lo necesario: hosting de servidores, Google (para el ingreso), un proveedor de datos de aviación (solo número y fecha del vuelo), OpenStreetMap (solo el texto que buscás en el mapa) y el procesador de pagos.</li>
+  <li><b>Anunciantes:</b> no reciben ningún dato personal. Solo vemos de forma agregada cuántas veces se mostró y se tocó cada anuncio.</li>
+  <li><b>Google AdSense:</b> en el plan Gratis algunos anuncios los provee Google. Le pedimos anuncios no personalizados, elegidos por el contenido de la página y no por tu perfil, pero Google puede usar cookies o identificadores para mostrarlos, limitar su frecuencia, medirlos y prevenir fraude. Más información en <a href="https://policies.google.com/technologies/ads?hl=es" rel="noopener">policies.google.com/technologies/ads</a>.</li>
+  <li><b>Autoridades:</b> solo si una ley o una orden judicial nos lo exige.</li>
+</ul>
+<p>Algunos proveedores pueden guardar datos en servidores fuera de la Argentina. En esos casos exigimos niveles de protección adecuados.</p>
+
+<h2>5. Cuánto tiempo los guardamos</h2>
+<p>Mientras tengas tu cuenta. Si la borrás, eliminamos tus datos personales dentro de los 30 días, salvo lo que debamos conservar por obligaciones legales (por ejemplo, comprobantes de pago). En los viajes de otras personas quedás como integrante sin cuenta, con tu nombre, para no romper los gastos del grupo, salvo que pidas que también lo quitemos.</p>
+
+<h2>6. Seguridad</h2>
+<p>Usamos conexiones cifradas (HTTPS), acceso restringido a los servidores y copias de seguridad. Los documentos de un viaje solo se pueden descargar con una sesión de un integrante de ese viaje. Al cerrar sesión, la app borra lo que guardó en tu dispositivo para usar sin conexión.</p>
+
+<h2>7. Tus derechos</h2>
+<p>Podés acceder a tus datos, corregirlos, actualizarlos o pedir que los borremos escribiendo a {% if legal.email %}<a href="mailto:{{ legal.email }}">{{ legal.email }}</a>{% else %}nuestro email de contacto{% endif %} o desde <a href="/borrar-cuenta/">Borrar mi cuenta</a>. Respondemos dentro de los plazos de la Ley 25.326: 10 días corridos para el acceso y 5 días hábiles para la rectificación o supresión.</p>
+<p>El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto conforme lo establecido en el artículo 14, inciso 3 de la Ley N.° 25.326.</p>
+<p>La Agencia de Acceso a la Información Pública, en su carácter de Órgano de Control de la Ley N.° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</p>
+
+<h2>8. Menores</h2>
+<p>{{ app_name }} está pensado para mayores de 18 años. Los menores pueden usarlo con autorización de sus padres o responsables, o ser sumados a un viaje como integrantes sin cuenta.</p>
+
+<h2>9. Cambios</h2>
+<p>Si cambiamos esta política de forma importante, te avisamos antes por email o dentro de la app.</p>
+{% endblock %}

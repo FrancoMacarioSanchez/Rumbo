@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{% endblock %} · {{ app_name }}</title>
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/svg+xml" href="/app/icons/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#EEF3FB;--navy:#0F1F4B;--ink-2:#46557A;--muted:#7D89A6;--blue:#3563FF;--yellow:#FFC233;--line:#D8E1F0;--mint:#14B88F;--coral:#FF5A67}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;color:var(--navy);background:var(--sky);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .in{max-width:1080px;margin:0 auto;padding:0 24px;height:70px;display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px;text-decoration:none;color:var(--navy);letter-spacing:-.03em}
+.logo img{width:34px;height:34px;border-radius:10px}
+.top a.btn{margin-left:auto;text-decoration:none;font-weight:700;color:var(--navy);border:1.5px solid var(--line);border-radius:12px;padding:9px 16px;font-size:15px}
+.layout{max-width:1080px;margin:0 auto;padding:40px 24px 80px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;align-items:start}
+.side{position:sticky;top:24px;display:flex;flex-direction:column;gap:4px}
+.side a{text-decoration:none;color:var(--ink-2);font-weight:600;padding:9px 12px;border-radius:11px;font-size:15px}
+.side a:hover{background:#fff}
+.side a.on{background:var(--navy);color:#fff}
+.side hr{border:0;border-top:1px solid var(--line);margin:10px 0}
+.doc{background:#fff;border-radius:24px;padding:44px 48px;box-shadow:0 1px 0 rgba(15,31,75,.05),0 24px 50px -36px rgba(15,31,75,.5)}
+.doc h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(34px,4vw,46px);letter-spacing:-.03em;line-height:1.05;margin:0}
+.doc .upd{color:var(--muted);margin-top:10px;font-size:15px}
+.doc h2{font-family:'Bricolage Grotesque',sans-serif;font-size:24px;letter-spacing:-.02em;margin:38px 0 8px;scroll-margin-top:20px}
+.doc p,.doc li{max-width:70ch;color:#243258}
+.doc ul{padding-left:22px}
+.doc li{margin:6px 0}
+.resumen{background:var(--sky);border-radius:18px;padding:18px 22px;margin-top:24px}
+.resumen p{margin:0}
+.resumen ul{margin:8px 0 0}
+.alerta{background:#FFF3CF;border-radius:14px;padding:12px 16px;font-size:15px;color:#6B4A00;margin-top:20px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.toc a{text-decoration:none;background:var(--sky);color:var(--navy);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:600}
+.box{border:1.5px solid var(--line);border-radius:16px;padding:16px 20px;margin-top:14px}
+form .f{display:flex;flex-direction:column;gap:6px;margin-top:16px}
+form label{font-weight:700;font-size:14px;color:var(--ink-2)}
+form input,form textarea{font:inherit;font-size:16px;border:1.5px solid #C6D2E8;border-radius:14px;padding:12px 14px;width:100%}
+form input:focus,form textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(53,99,255,.16)}
+form textarea{min-height:110px;resize:vertical}
+.errorlist{color:var(--coral);margin:0;padding:0;list-style:none;font-size:14px;font-weight:600}
+button.send{margin-top:22px;min-height:52px;padding:0 26px;border:0;border-radius:15px;background:var(--navy);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.ok{background:#DAF6EE;border-radius:18px;padding:22px;margin-top:24px}
+.ok .code{font-family:ui-monospace,monospace;font-weight:700;font-size:26px;background:#fff;border-radius:10px;padding:4px 12px;display:inline-block;margin-top:6px}
+footer{background:var(--navy);color:#B3C1E6;font-size:14.5px}
+footer .in{max-width:1080px;margin:0 auto;padding:26px 24px;display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:#fff;text-decoration:none}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+@media (max-width:820px){
+  .layout{grid-template-columns:minmax(0,1fr);padding-top:20px}
+  .side{position:static;flex-direction:row;flex-wrap:wrap}
+  .side hr{display:none}
+  .doc{padding:28px 22px;border-radius:20px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a href="/" class="logo"><img src="/app/icons/icon.svg" alt="">{{ app_name }}</a><a class="btn" href="/app/login">Entrar</a></div></header>
+<div class="layout">
+  <nav class="side" aria-label="Legales">
+    <a href="/terminos/" class="{% if active == 'terminos' %}on{% endif %}">Términos y condiciones</a>
+    <a href="/privacidad/" class="{% if active == 'privacidad' %}on{% endif %}">Privacidad</a>
+    <hr>
+    <a href="/arrepentimiento/" class="{% if active == 'arrepentimiento' %}on{% endif %}">Botón de arrepentimiento</a>
+    <a href="/baja/" class="{% if active == 'baja' %}on{% endif %}">Botón de baja</a>
+    <a href="/borrar-cuenta/" class="{% if active == 'borrar' %}on{% endif %}">Borrar mi cuenta</a>
+  </nav>
+  <main class="doc">
+    {% if not legal.completo %}<div class="alerta" style="margin:0 0 24px">Faltan los datos del titular (razón social, CUIT, domicilio y email). Se cargan en el archivo .env del servidor con las variables LEGAL_*.</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+<footer><div class="in"><span>{{ app_name }} es un producto de CoreX</span><nav><a href="/terminos/">Términos</a><a href="/privacidad/">Privacidad</a><a href="/arrepentimiento/">Botón de arrepentimiento</a><a href="/baja/">Botón de baja</a></nav></div></footer>
+</body>
+</html>

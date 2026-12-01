@@ -1,0 +1,29 @@
+{% extends "legal/base.html" %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block content %}
+<h1>{{ titulo }}</h1>
+<p class="upd" style="font-size:17px;color:#46557A">{{ bajada }}</p>
+
+{% if hecha %}
+  <div class="ok" role="status">
+    <b>Recibimos tu pedido.</b>
+    <div>Tu código de gestión es</div>
+    <div class="code">{{ hecha.codigo }}</div>
+    <p style="margin:12px 0 0">Te mandamos una copia a <b>{{ hecha.email }}</b> y te respondemos dentro de las 24 horas hábiles. Guardá el código para cualquier consulta.</p>
+  </div>
+{% else %}
+  <p>No hace falta iniciar sesión. Usá el email de la cuenta de Google con la que entrás a {{ app_name }}, así encontramos tu cuenta.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="f"><label for="id_nombre">Nombre y apellido</label>{{ form.nombre.errors }}<input id="id_nombre" name="nombre" value="{{ form.nombre.value|default:'' }}" required autocomplete="name"></div>
+    <div class="f"><label for="id_email">Email de tu cuenta</label>{{ form.email.errors }}<input id="id_email" name="email" type="email" value="{{ form.email.value|default:'' }}" required autocomplete="email"></div>
+    <div class="f"><label for="id_detalle">{% if tipo == 'arrepentimiento' %}Fecha aproximada de la compra (opcional){% else %}Algo que quieras contarnos (opcional){% endif %}</label><textarea id="id_detalle" name="detalle">{{ form.detalle.value|default:'' }}</textarea></div>
+    <button class="send" type="submit">{% if tipo == 'arrepentimiento' %}Arrepentirme de la compra{% elif tipo == 'baja' %}Dar de baja el plan Plus{% else %}Pedir que borren mi cuenta{% endif %}</button>
+  </form>
+  {% if tipo == 'arrepentimiento' %}
+    <p style="margin-top:28px;font-size:15px;color:#7D89A6">Tenés 10 días corridos desde la contratación. Te devolvemos el total por el mismo medio de pago. Más información en los <a href="/terminos/#pagos">términos y condiciones</a>.</p>
+  {% elif tipo == 'baja' %}
+    <p style="margin-top:28px;font-size:15px;color:#7D89A6">No perdés tus viajes: al terminar el período ya pagado tu cuenta pasa al plan Gratis. Si contrataste hace 10 días o menos, usá mejor el <a href="/arrepentimiento/">botón de arrepentimiento</a> y te devolvemos lo pagado.</p>
+  {% endif %}
+{% endif %}
+{% endblock %}
