@@ -23,6 +23,7 @@ class Solicitud(models.Model):
     creada = models.DateTimeField(auto_now_add=True)
     atendida = models.BooleanField(default=False)
     respuesta = models.TextField(blank=True)
+    ticket_hub = models.PositiveIntegerField(null=True, blank=True, editable=False, help_text="Número del ticket en el CoreX Hub")
 
     class Meta:
         ordering = ["atendida", "-creada"]

@@ -1,4 +1,5 @@
 # crontab -e  (usuario deploy) y pegar estas líneas
 */5 * * * *  cd /opt/rumbo/backend && .venv/bin/python manage.py refresh_flights >> /opt/rumbo/logs/flights.log 2>&1
+*/5 * * * *  cd /opt/rumbo/backend && .venv/bin/python manage.py hub_tickets >> /opt/rumbo/logs/hub.log 2>&1
 0 * * * *    cd /opt/rumbo/backend && .venv/bin/python manage.py hub_sync >> /opt/rumbo/logs/hub.log 2>&1
 30 4 * * *   /opt/rumbo/deploy/backup.sh >> /opt/rumbo/logs/backup.log 2>&1

@@ -4,7 +4,9 @@ from django import forms
 from django.conf import settings
 from django.core.mail import send_mail
 from django.shortcuts import render
+from django.utils import timezone
 
+from .avisos import avisar, mail_soporte
 from .models import Solicitud
 
 log = logging.getLogger("apps.legal")
@@ -58,13 +60,16 @@ def solicitud(request, tipo):
         cuerpo = (
             f"Recibimos tu pedido de «{hecha.get_tipo_display()}».\n\n"
             f"Código de gestión: {hecha.codigo}\n"
-            f"Fecha: {hecha.creada:%d/%m/%Y %H:%M}\n\n"
+            f"Fecha: {timezone.localtime(hecha.creada):%d/%m/%Y %H:%M}\n\n"
             f"Te respondemos a este email dentro de las 24 horas hábiles. Guardá el código para cualquier consulta.\n\n{settings.APP_NAME}"
         )
         try:
             send_mail(f"{settings.APP_NAME}: recibimos tu pedido {hecha.codigo}", cuerpo, None, [hecha.email])
-            if settings.LEGAL_EMAIL:
-                send_mail(f"[{settings.APP_NAME}] {hecha.get_tipo_display()} {hecha.codigo}", f"{hecha.nombre} <{hecha.email}>\n\n{hecha.detalle}", None, [settings.LEGAL_EMAIL])
         except Exception as exc:  # noqa: BLE001
-            log.warning("No se pudo mandar el email de la solicitud %s: %s", hecha.codigo, exc)
+            log.warning("No se pudo mandar la copia de la solicitud %s: %s", hecha.codigo, exc)
+        try:
+            mail_soporte(hecha)
+        except Exception as exc:  # noqa: BLE001
+            log.warning("No se pudo avisar a soporte de la solicitud %s: %s", hecha.codigo, exc)
+        avisar(hecha)
     return render(request, "legal/solicitud.html", ctx(active=tipo, tipo=tipo, titulo=titulo, bajada=bajada, form=form, hecha=hecha))

@@ -213,6 +213,8 @@ LEGAL_RAZON_SOCIAL = env("LEGAL_RAZON_SOCIAL")
 LEGAL_CUIT = env("LEGAL_CUIT")
 LEGAL_DOMICILIO = env("LEGAL_DOMICILIO")
 LEGAL_EMAIL = env("LEGAL_EMAIL")
+# Adonde llegan las solicitudes de arrepentimiento, baja y borrado (además se abre un ticket en el Hub)
+SOPORTE_EMAIL = env("SOPORTE_EMAIL", "soporterumbo@corexit.tech")
 LEGAL_ACTUALIZADO = env("LEGAL_ACTUALIZADO", "29 de noviembre de 2026")
 
 # --- Email ---

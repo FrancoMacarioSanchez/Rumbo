@@ -64,6 +64,31 @@ def send_estado(user, alta=False):
     return _request("POST", "tenants/estado/", payload)
 
 
+PRIORIDADES = {"arrepentimiento": "urgente", "baja": "alta", "borrar": "alta"}
+
+
+def send_ticket(solicitud):
+    """Abre un ticket de soporte en el Hub. Devuelve el número de ticket o None. El Hub no duplica si se reintenta."""
+    from apps.accounts.models import User
+
+    user = User.objects.filter(email__iexact=solicitud.email).first()
+    descripcion = solicitud.detalle.strip() or "(sin comentarios)"
+    if user is None:
+        descripcion += "\n\nNo hay ninguna cuenta de Rumbo con ese email."
+    payload = {
+        "referencia": solicitud.codigo,
+        "asunto": solicitud.get_tipo_display(),
+        "descripcion": descripcion,
+        "prioridad": PRIORIDADES.get(solicitud.tipo, "media"),
+        "categoria": solicitud.tipo,
+        "nombre": solicitud.nombre,
+        "email": solicitud.email,
+        "tenant": user.hub_ref if user else None,
+    }
+    r = _request("POST", "tickets/", payload)
+    return (r or {}).get("ticket")
+
+
 def send_metricas(items):
     """items = [{"tenant", "fecha", "metricas"}] (hasta 500 por llamada). Devuelve la respuesta del Hub o None."""
     return _request("POST", "metricas/", {"items": items})

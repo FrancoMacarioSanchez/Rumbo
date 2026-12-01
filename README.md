@@ -51,7 +51,7 @@ Si un viaje del plan Gratis no tiene anuncio propio para mostrar, aparece un blo
 
 ## Legales y consumidor
 
-- `/terminos/`, `/privacidad/` y los formularios sin login `/arrepentimiento/`, `/baja/` y `/borrar-cuenta/`. Cada pedido genera un **código de gestión** (`RB-XXXXXX`), le manda copia a la persona y avisa a `LEGAL_EMAIL`; se gestionan en admin → Solicitudes.
+- `/terminos/`, `/privacidad/` y los formularios sin login `/arrepentimiento/`, `/baja/` y `/borrar-cuenta/`. Cada pedido genera un **código de gestión** (`RB-XXXXXX`), le manda copia a la persona, avisa por mail a `SOPORTE_EMAIL` (por defecto `soporterumbo@corexit.tech`; respondiendo ese mail le contestás a la persona) y **abre un ticket en el CoreX Hub** (arrepentimiento urgente; baja y borrado alta). Si el Hub no responde, el cron `hub_tickets` lo reintenta cada 5 minutos. Se gestionan en admin → Solicitudes, donde figura el número de ticket.
 - Los botones de arrepentimiento y de baja están en el pie de la landing, en Mi cuenta y en las páginas legales.
 - Completar en el `.env`: `LEGAL_RAZON_SOCIAL`, `LEGAL_CUIT`, `LEGAL_DOMICILIO`, `LEGAL_EMAIL` (mientras falten, las páginas lo avisan arriba).
 - Google pide las URL de privacidad y términos en la pantalla de consentimiento OAuth para publicar la app: usar `https://<dominio>/privacidad/` y `/terminos/`.
