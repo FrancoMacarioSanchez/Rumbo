@@ -15,7 +15,7 @@ def landing(request):
     """Landing pública; quien ya tiene sesión va directo a la app."""
     if request.user.is_authenticated and "ver" not in request.GET:
         return redirect("/app/")
-    return render(request, "landing.html")
+    return render(request, "landing.html", {"meta_pixel_id": "" if settings.DEBUG else settings.META_PIXEL_ID})
 
 
 def ads_txt(request):
@@ -39,6 +39,7 @@ urlpatterns = [
     path("api/", include("apps.trips.urls")),
     path("api/", include("apps.flights.urls")),
     path("api/", include("apps.anuncios.urls")),
+    path("api/", include("apps.meta_ads.urls")),
     path("", include("apps.legal.urls")),
     path("corex/v1/", include("apps.corex_hub.urls")),
     re_path(r"^app(?:/(?P<path>.*))?$", pwa_view, name="pwa"),

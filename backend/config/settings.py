@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     "apps.corex_hub",
     "apps.anuncios",
     "apps.legal",
+    "apps.meta_ads",
 ]
 
 MIDDLEWARE = [
@@ -207,6 +208,12 @@ HUB_INGEST_TOKEN = env("HUB_INGEST_TOKEN")
 ADSENSE_CLIENT = env("ADSENSE_CLIENT", "ca-pub-4869483688453087")
 ADSENSE_SLOT = env("ADSENSE_SLOT")  # id del bloque de anuncios
 ADSENSE_CRAWLER_TOKEN = env("ADSENSE_CRAWLER_TOKEN")  # clave para el ingreso del robot de AdSense
+
+# --- Meta (campañas de Facebook / Instagram): Pixel + Conversions API. Vacío = apagado ---
+META_PIXEL_ID = env("META_PIXEL_ID")  # Administrador de eventos → Orígenes de datos → tu dataset/píxel
+META_CAPI_TOKEN = env("META_CAPI_TOKEN")  # mismo lugar → Configuración → Generar token de acceso
+META_TEST_EVENT_CODE = env("META_TEST_EVENT_CODE")  # solo para probar en «Probar eventos»; vacío en producción
+META_GRAPH_VERSION = env("META_GRAPH_VERSION", "v26.0")
 
 # --- Datos legales (aparecen en Términos, Privacidad y en los botones de arrepentimiento y baja) ---
 LEGAL_RAZON_SOCIAL = env("LEGAL_RAZON_SOCIAL")

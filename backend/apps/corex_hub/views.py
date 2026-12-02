@@ -16,6 +16,7 @@ from rest_framework.response import Response
 from apps.accounts.models import Plan, User
 
 from . import client
+from . import db as corex_db
 from .auth import HubTokenAuthentication, IsHub
 from .metrics import daily
 
@@ -199,6 +200,55 @@ def cambiar_plan(request, ref):
     if not plan and not nombre_plan:
         advertencias.append("No vino plan: se mantiene el actual")
     return Response({"ok": True, **({"advertencias": advertencias} if advertencias else {})})
+
+# ------------------------------------------------------- inspección de la base (solo lectura)
+# En Rumbo cada cuenta es un tenant: «tenant» = cada tabla filtrada por su vínculo con la cuenta
+# (viajes que organiza, sus eventos, gastos…). Ver apps/corex_hub/db.py.
+def _db_apagada():
+    return None if corex_db.habilitado() else error("La inspección de la base está apagada en este SaaS", 404)
+
+
+@hub_view(["GET"])
+def db_general(request):
+    return _db_apagada() or Response({"alcance": "general", "tablas": corex_db.resumen(corex_db.modelos())})
+
+
+@hub_view(["GET"])
+def db_general_tabla(request, tabla):
+    err = _db_apagada()
+    if err:
+        return err
+    modelo = corex_db.buscar(tabla, corex_db.modelos())
+    if not modelo:
+        return error("Tabla inexistente", 404)
+    return Response(corex_db.filas(modelo, modelo._default_manager.all(), request.query_params))
+
+
+@hub_view(["GET"])
+def db_tenant(request, ref):
+    err = _db_apagada()
+    if err:
+        return err
+    user = _get(ref)
+    if not user:
+        return error("Cuenta inexistente", 404)
+    tablas = corex_db.resumen(corex_db.modelos(), corex_db.filtro_por_relacion(user))
+    return Response({"alcance": "tenant", "tenant": ref, "tablas": tablas})
+
+
+@hub_view(["GET"])
+def db_tenant_tabla(request, ref, tabla):
+    err = _db_apagada()
+    if err:
+        return err
+    user = _get(ref)
+    if not user:
+        return error("Cuenta inexistente", 404)
+    modelo = corex_db.buscar(tabla, corex_db.modelos())
+    qs = corex_db.filtro_por_relacion(user)(modelo) if modelo else None
+    if qs is None:
+        return error("Tabla inexistente o sin datos de la cuenta", 404)
+    return Response({**corex_db.filas(modelo, qs, request.query_params), "tenant": ref})
 
 
 def hub_exception_handler(exc, context):

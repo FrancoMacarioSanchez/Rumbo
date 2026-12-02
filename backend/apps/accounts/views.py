@@ -6,6 +6,8 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 
+from apps.meta_ads.conversions import enabled as meta_enabled, hashed_external_id
+
 from .models import User
 from .serializers import MeSerializer
 
@@ -25,6 +27,12 @@ def config(request):
             "adsense": (
                 {"client": settings.ADSENSE_CLIENT, "slot": settings.ADSENSE_SLOT}
                 if settings.ADSENSE_CLIENT and settings.ADSENSE_SLOT and not settings.DEBUG
+                else None
+            ),
+            # Pixel de Meta: el navegador solo lo carga si la persona aceptó las cookies de publicidad
+            "meta": (
+                {"pixel_id": settings.META_PIXEL_ID, "external_id": hashed_external_id(request.user) if request.user.is_authenticated else None}
+                if meta_enabled()
                 else None
             ),
         }

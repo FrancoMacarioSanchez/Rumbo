@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowLeft, LogOut, Download } from 'lucide-react'
 import { useAuth } from '../lib/auth'
+import { getConsent, setConsent } from '../lib/meta'
 import TopBar from '../components/TopBar'
 import { Avatar, Field, useUi } from '../components/ui'
 
@@ -19,6 +20,7 @@ export default function Profile() {
   const [first, setFirst] = useState(user.first_name)
   const [last, setLast] = useState(user.last_name)
   const plan = user.plan || {}
+  const [metaOn, setMetaOn] = useState(() => getConsent() === 'todas')
 
   const save = async () => {
     try {
@@ -85,6 +87,20 @@ export default function Profile() {
           )}
           <p className="tiny muted mt-16">Los límites y los anuncios dependen del plan de quien organiza cada viaje.</p>
         </div>
+
+        {config?.meta && (
+          <div className="card pad mt-16 row between gap-12">
+            <div style={{ minWidth: 0 }}>
+              <div className="bold small">Cookies de publicidad de Meta</div>
+              <div className="tiny muted mt-4">Miden nuestras publicidades en Facebook e Instagram. No cambian lo que ves en la app.</div>
+            </div>
+            {metaOn ? (
+              <button className="btn sm" onClick={() => setConsent('necesarias')}>Desactivar</button>
+            ) : (
+              <button className="btn sm dark" onClick={() => { setConsent('todas'); setMetaOn(true); toast('Activadas', 'ok') }}>Activar</button>
+            )}
+          </div>
+        )}
 
         {canInstall && (
           <button className="btn block mt-16" onClick={() => window.__rumboInstall()}><Download size={18} /> Instalar la app</button>

@@ -15,6 +15,8 @@ from rest_framework.exceptions import NotFound, PermissionDenied, ValidationErro
 from rest_framework.response import Response
 from rest_framework.throttling import UserRateThrottle
 
+from apps.meta_ads.conversions import track as meta_track
+
 from . import balances, services
 from .models import (
     Activity,
@@ -93,6 +95,7 @@ class TripViewSet(viewsets.ModelViewSet):
         Checklist.objects.create(trip=trip, title="Equipaje del grupo", kind="packing", emoji="🧳", order=0)
         Checklist.objects.create(trip=trip, title="Antes de salir", kind="todo", emoji="✅", order=1)
         services.log(trip, user, f"{user.display_name} creó el viaje", icon="sparkles")
+        meta_track(self.request, "CrearViaje", {"content_name": "Viaje creado"})
 
     def perform_update(self, serializer):
         services.require_edit(self._member(serializer.instance))
@@ -219,6 +222,7 @@ def join_trip(request, code):
     else:
         TripMember.objects.create(trip=trip, user=request.user, role=trip.invite_role)
     services.log(trip, request.user, f"{request.user.display_name} se sumó al viaje 🎉", icon="users")
+    meta_track(request, "UnirseViaje", {"content_name": "Se sumó por invitación"})
     return Response({"id": trip.id}, status=201)
 
 

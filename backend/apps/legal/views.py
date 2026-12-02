@@ -24,6 +24,7 @@ def ctx(**extra):
             "completo": all([settings.LEGAL_RAZON_SOCIAL, settings.LEGAL_CUIT, settings.LEGAL_DOMICILIO, settings.LEGAL_EMAIL]),
         },
         "public_url": settings.PUBLIC_URL,
+        "meta_pixel": bool(settings.META_PIXEL_ID),
         **extra,
     }
 

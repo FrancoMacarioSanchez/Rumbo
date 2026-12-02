@@ -963,5 +963,37 @@ const nav = document.getElementById('nav')
 addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true })
 })()
 </script>
+{% if meta_pixel_id %}
+<!-- Meta Pixel: solo se carga si la persona acepta las cookies de publicidad (misma cookie que la app) -->
+<div id="ck" role="dialog" aria-label="Cookies" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:520px;margin:0 auto;background:#fff;color:#0F1F4B;border:1px solid #DCE4F2;border-radius:14px;box-shadow:0 30px 70px -20px rgba(15,31,75,.45);padding:14px 16px;font:14px/1.45 'Instrument Sans',system-ui,sans-serif">
+  <p style="margin:0;color:#46557A">Usamos cookies propias para que funcione el sitio y, si aceptás, cookies de Meta para medir nuestras publicidades en Facebook e Instagram. <a href="/privacidad/" style="color:#3563FF">Más info</a></p>
+  <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px">
+    <button type="button" data-ck="necesarias" style="height:36px;padding:0 14px;border-radius:11px;border:1px solid #C6D2E8;background:#fff;color:#0F1F4B;font:600 13px 'Instrument Sans',system-ui,sans-serif;cursor:pointer">Solo necesarias</button>
+    <button type="button" data-ck="todas" style="height:36px;padding:0 14px;border-radius:11px;border:0;background:#0F1F4B;color:#fff;font:600 13px 'Instrument Sans',system-ui,sans-serif;cursor:pointer">Aceptar</button>
+  </div>
+</div>
+<script>
+(() => {
+  const PIXEL = '{{ meta_pixel_id|escapejs }}'
+  const get = () => (document.cookie.match(/(?:^|; )rumbo_cookies=([^;]*)/) || [])[1] || ''
+  const load = () => {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js')
+    fbq('init', PIXEL)
+    fbq('track', 'PageView')
+  }
+  const box = document.getElementById('ck')
+  if (get() === 'todas') load()
+  else if (!get()) box.hidden = false
+  box.addEventListener('click', (e) => {
+    const v = e.target.dataset && e.target.dataset.ck
+    if (!v) return
+    document.cookie = 'rumbo_cookies=' + v + '; Path=/; Max-Age=' + 180 * 86400 + '; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '')
+    box.hidden = true
+    if (v === 'todas') load()
+  })
+})()
+</script>
+<noscript><!-- sin JavaScript no hay consentimiento: no se carga el Pixel --></noscript>
+{% endif %}
 </body>
 </html>

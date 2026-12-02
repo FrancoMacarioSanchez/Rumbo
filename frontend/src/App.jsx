@@ -15,6 +15,8 @@ import Lists from './pages/trip/Lists'
 import Docs from './pages/trip/Docs'
 import InfoPage from './pages/trip/Info'
 import Group from './pages/trip/Group'
+import CookieBanner from './components/CookieBanner'
+import MetaTracker from './components/MetaTracker'
 
 function Private({ children }) {
   const { user, loading } = useAuth()
@@ -29,6 +31,8 @@ export default function App() {
   return (
     <>
       {!online && <div className="offline-bar">Sin conexión · ves lo último que se guardó</div>}
+      <MetaTracker />
+      <CookieBanner />
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/unirse/:code" element={<Private><Join /></Private>} />

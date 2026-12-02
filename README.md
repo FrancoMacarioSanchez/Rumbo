@@ -49,6 +49,21 @@ Si un viaje del plan Gratis no tiene anuncio propio para mostrar, aparece un blo
 5. En AdSense → Cuenta → Acceso y autorización → Acceso del rastreador: URL restringida `https://<dominio>/app/`, URL de acceso `https://<dominio>/accounts/crawler/`, método GET, parámetro `token` con tu clave. Google pide verificar el dominio en Search Console.
 6. No hagas clic en tus propios anuncios (Google lo prohíbe); para probar usá `DEBUG=1`, donde no se cargan.
 
+### Publicidad de Rumbo en Facebook e Instagram (Meta)
+
+Sirve para **hacer campañas** de Rumbo y medir qué funcionan. No muestra anuncios de Meta dentro de la app: Meta no le da anuncios a sitios web, así que esos espacios siguen siendo de los anuncios propios y AdSense.
+
+- **Pixel** en la landing y en la app: `PageView` en cada pantalla.
+- **Conversions API** desde el servidor (no la frenan los bloqueadores) y repetida por el Pixel con el mismo `eventID`, así Meta la cuenta una sola vez: `CompleteRegistration` (primer ingreso con Google), `CrearViaje` y `UnirseViaje` (personalizados).
+- Solo se mide a quien tocó **Aceptar** en el aviso de cookies (cookie `rumbo_cookies=todas`). Se puede cambiar en Mi cuenta. Con `DEBUG=1`, sin `META_PIXEL_ID` o para cuentas `@rumbo.local` no sale nada hacia Meta. Email e id de cuenta viajan hasheados.
+- La política de privacidad suma la sección de Meta sola cuando está configurado.
+
+1. En [Meta Business](https://business.facebook.com) → Configuración del negocio → Seguridad de la marca → **Dominios**: agregá `enrumbo.com.ar` y verificalo con el registro TXT en el DNS.
+2. **Administrador de eventos** → Conectar orígenes de datos → Web: creá el dataset/píxel y copiá el ID en `META_PIXEL_ID`.
+3. En el mismo dataset → Configuración → API de conversiones → **Generar token de acceso** → `META_CAPI_TOKEN`. Reiniciá.
+4. Para probar: poné el código de «Probar eventos» en `META_TEST_EVENT_CODE`, entrá a la landing, aceptá cookies, registrate con una cuenta nueva y creá un viaje. Tienen que verse los eventos del navegador y del servidor marcados como deduplicados. Después vaciá `META_TEST_EVENT_CODE`.
+5. En el Administrador de eventos creá **conversiones personalizadas** con `CrearViaje` y `UnirseViaje` para optimizar las campañas.
+
 ## Legales y consumidor
 
 - `/terminos/`, `/privacidad/` y los formularios sin login `/arrepentimiento/`, `/baja/` y `/borrar-cuenta/`. Cada pedido genera un **código de gestión** (`RB-XXXXXX`), le manda copia a la persona, avisa por mail a `SOPORTE_EMAIL` (por defecto `soporterumbo@corexit.tech`; respondiendo ese mail le contestás a la persona) y **abre un ticket en el CoreX Hub** (arrepentimiento urgente; baja y borrado alta). Si el Hub no responde, el cron `hub_tickets` lo reintenta cada 5 minutos. Se gestionan en admin → Solicitudes, donde figura el número de ticket.
@@ -158,5 +173,6 @@ Dominio: **enrumbo.com.ar**, en el mismo VPS que corexit.tech, como servicio pro
 
 - La búsqueda de lugares usa Nominatim (OpenStreetMap) desde el backend con caché de 7 días y límite de 60/min por usuario; para mucho tráfico conviene pasar a un proveedor pago.
 - Ideas para después: notificaciones push de cambios de puerta, conversión de monedas en gastos, exportar itinerario a Google Calendar / PDF.
-#   R u m b o  
+#   R u m b o 
+ 
  

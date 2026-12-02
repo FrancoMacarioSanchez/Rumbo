@@ -556,3 +556,8 @@ body { font-size: 15.5px; }
 .ad-x { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 9px; border: 0; background: transparent; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
 .ad-x:hover { background: var(--surface-2); color: var(--ink); }
 @media (max-width: 420px) { .ad-cta { display: none; } }
+
+/* Aviso de cookies de publicidad (Meta) */
+.cookie-banner { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 140; max-width: 520px; margin: 0 auto;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); box-shadow: var(--shadow-lg); padding: 14px 16px; animation: fade .2s ease; }
+.cookie-banner p { margin: 0; color: var(--ink-2); line-height: 1.45; }

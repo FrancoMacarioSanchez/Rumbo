@@ -20,7 +20,7 @@
 <ul>
   <li><b>De tu cuenta de Google:</b> nombre, email y foto de perfil. No accedemos a tus contactos, tu correo ni tus archivos de Google.</li>
   <li><b>Lo que cargás:</b> viajes, eventos, vuelos, alojamientos, ideas, votos, gastos, listas, notas y documentos, y los nombres de integrantes sin cuenta que sumes.</li>
-  <li><b>Datos técnicos:</b> cookies de sesión (para que no tengas que iniciar sesión a cada rato y para proteger los formularios), en el plan Gratis las cookies de Google AdSense que se explican más abajo, y registros básicos del servidor como fecha, hora y dirección IP, para seguridad.</li>
+  <li><b>Datos técnicos:</b> cookies de sesión (para que no tengas que iniciar sesión a cada rato y para proteger los formularios), en el plan Gratis las cookies de Google AdSense que se explican más abajo,{% if meta_pixel %} las cookies de Meta, solo si las aceptás,{% endif %} y registros básicos del servidor como fecha, hora y dirección IP, para seguridad.</li>
   <li><b>Pagos:</b> si contratás Plus, el proveedor de pagos procesa tu tarjeta. Nosotros solo recibimos el estado del pago.</li>
 </ul>
 
@@ -30,7 +30,8 @@
   <li>Para mostrar anuncios en el plan Gratis, elegidos por el contexto del viaje (por ejemplo, el destino) y no por tu perfil personal.</li>
   <li>Para atender consultas, pedidos de baja o arrepentimiento, y para cumplir obligaciones legales.</li>
   <li>Para mejorar el servicio con estadísticas agregadas que no te identifican.</li>
-</ul>
+{% if meta_pixel %}  <li>Si aceptás las cookies de publicidad, para medir el resultado de nuestras publicidades en Facebook e Instagram (ver Meta más abajo).</li>
+{% endif %}</ul>
 
 <h2>4. Con quién los compartimos</h2>
 <ul>
@@ -38,7 +39,8 @@
   <li><b>Con proveedores que nos ayudan a prestar el servicio</b>, solo con lo necesario: hosting de servidores, Google (para el ingreso), un proveedor de datos de aviación (solo número y fecha del vuelo), OpenStreetMap (solo el texto que buscás en el mapa) y el procesador de pagos.</li>
   <li><b>Anunciantes:</b> no reciben ningún dato personal. Solo vemos de forma agregada cuántas veces se mostró y se tocó cada anuncio.</li>
   <li><b>Google AdSense:</b> en el plan Gratis algunos anuncios los provee Google. Le pedimos anuncios no personalizados, elegidos por el contenido de la página y no por tu perfil, pero Google puede usar cookies o identificadores para mostrarlos, limitar su frecuencia, medirlos y prevenir fraude. Más información en <a href="https://policies.google.com/technologies/ads?hl=es" rel="noopener">policies.google.com/technologies/ads</a>.</li>
-  <li><b>Autoridades:</b> solo si una ley o una orden judicial nos lo exige.</li>
+{% if meta_pixel %}  <li><b>Meta (Facebook e Instagram):</b> solo si aceptás las cookies de publicidad, usamos el Píxel y la API de conversiones de Meta para saber si nuestras publicidades en Facebook e Instagram funcionan. Le avisamos a Meta cuando alguien visita el sitio, se registra, crea un viaje o se suma a uno, junto con tu email y un identificador de cuenta cifrados (hash), tu dirección IP y el navegador que usás. Nunca le mandamos el contenido de tus viajes. Podés cambiar tu elección cuando quieras en Mi cuenta. Más información en <a href="https://www.facebook.com/privacy/policy/" rel="noopener">facebook.com/privacy/policy</a>.</li>
+{% endif %}  <li><b>Autoridades:</b> solo si una ley o una orden judicial nos lo exige.</li>
 </ul>
 <p>Algunos proveedores pueden guardar datos en servidores fuera de la Argentina. En esos casos exigimos niveles de protección adecuados.</p>
 
