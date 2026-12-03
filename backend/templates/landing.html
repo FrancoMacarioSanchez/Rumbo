@@ -264,6 +264,8 @@ input[type=range]{width:100%;accent-color:var(--blue);margin:14px 0 6px;height:2
 .adnote{display:flex;gap:10px;align-items:flex-start;background:var(--sky);border-radius:14px;padding:12px 14px;font-size:14.5px;color:var(--ink-2);margin:-8px 0 24px}
 .adbadge{flex:none;font-size:12px;font-weight:700;border:1.5px dashed #B9C6DE;border-radius:8px;padding:1px 7px;color:var(--muted);margin-top:2px}
 .fine2{font-size:14px;color:#B3C1E6;text-align:center;margin-top:12px}
+.tag .anual{margin:6px 0 0;font-size:14.5px;opacity:.75}
+.anual-link{display:block;text-align:center;margin-top:10px;font-size:14px;color:inherit;opacity:.75;text-decoration:underline;text-underline-offset:3px}
 .tag{position:relative;background:#fff;border-radius:26px;padding:38px 28px 28px;box-shadow:0 1px 0 rgba(15,31,75,.04),0 24px 50px -30px rgba(15,31,75,.5),inset 0 0 0 1px #E6ECF6;display:flex;flex-direction:column}
 .tag::before{content:"";position:absolute;top:15px;left:50%;width:46px;height:10px;margin-left:-23px;border-radius:99px;background:var(--sky);box-shadow:inset 0 1px 2px rgba(15,31,75,.25)}
 .tag.feat{background:var(--navy);color:#fff;box-shadow:0 40px 70px -30px rgba(15,31,75,.8)}
@@ -577,6 +579,26 @@ footer nav b{color:#7F92C8;font-size:13px;font-weight:600}
       <h2>Dos planes. Uno es gratis.</h2>
       <p>El plan es de quien organiza el viaje: si vos tenés Plus, nadie del grupo ve anuncios. El resto entra sin pagar, siempre.</p>
     </div>
+    {% if planes_hub %}
+    <div class="plans">
+      {% for p in planes_hub %}
+      <div class="tag {% if not p.gratis %}feat{% endif %}">
+        <h3>{{ p.nombre }}</h3>{% if p.descripcion %}<p class="desc">{{ p.descripcion }}</p>{% endif %}
+        <div class="price">{% if p.gratis %}$ 0 <small>para siempre</small>{% else %}{{ p.precio }} <small>por mes</small>{% endif %}</div>
+        {% if p.precio_anual %}<p class="anual">o {{ p.precio_anual }} al año{% if p.ahorro %} · ahorrás {{ p.ahorro }}%{% endif %}</p>{% endif %}
+        <ul>{% for l in p.lineas %}<li>{{ l }}</li>{% endfor %}</ul>
+        {% if p.con_anuncios %}<div class="adnote"><span class="adbadge">Anuncio</span><span>Con anuncios discretos: uno por pantalla como máximo, nunca en ventanas emergentes y los ocultás con un toque.</span></div>{% endif %}
+        {% if p.gratis %}
+          <a href="{{ p.url }}" class="btn btn-ghost">Crear mi viaje gratis</a>
+        {% else %}
+          <a href="{{ p.url }}" class="btn btn-yellow">Pasarme a {{ p.nombre }}</a>
+          {% if p.url_anual %}<a href="{{ p.url_anual }}" class="anual-link">Pagar anual</a>{% endif %}
+          <p class="fine2">Débito automático con Mercado Pago. Usá el mismo email de tu cuenta de Google en Rumbo. Te das de baja cuando quieras.</p>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
     <div class="plans">
       <div class="tag">
         <h3>Gratis</h3><p class="desc">Para organizar el viaje sin pagar nada</p>
@@ -593,6 +615,7 @@ footer nav b{color:#7F92C8;font-size:13px;font-weight:600}
         <p class="fine2">Te das de baja cuando quieras, sin trámites.</p>
       </div>
     </div>
+    {% endif %}
   </div>
 </section>
 

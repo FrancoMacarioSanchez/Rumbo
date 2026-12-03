@@ -15,7 +15,12 @@ def landing(request):
     """Landing pública; quien ya tiene sesión va directo a la app."""
     if request.user.is_authenticated and "ver" not in request.GET:
         return redirect("/app/")
-    return render(request, "landing.html", {"meta_pixel_id": "" if settings.DEBUG else settings.META_PIXEL_ID})
+    from apps.corex_hub.planes import planes_hub
+
+    return render(request, "landing.html", {
+        "meta_pixel_id": "" if settings.DEBUG else settings.META_PIXEL_ID,
+        "planes_hub": planes_hub(),
+    })
 
 
 def ads_txt(request):

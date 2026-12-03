@@ -169,6 +169,16 @@ def suspender(request, ref):
     user = _get(ref)
     if not user:
         return error("Cuenta desconocida", 404)
+    # En Rumbo la cuenta es de una persona y sus viajes son compartidos: si deja de pagar un plan pago
+    # no se la bloquea, vuelve al plan gratis (y el Hub, al reactivar, le manda de nuevo el plan pagado).
+    gratis = Plan.default()
+    if gratis and user.plan_id and user.plan_id != gratis.pk and not request.data.get("bloquear"):
+        user.plan, user.limites = gratis, {}
+        user.save(update_fields=["plan", "limites"])
+        if user.estado != User.Estado.ACTIVO:
+            _set_estado(user, User.Estado.ACTIVO)
+        return Response({"ok": True, "estado": user.estado, "plan": gratis.nombre,
+                         "advertencias": [f"La cuenta sigue activa con el plan {gratis.nombre}"]})
     _set_estado(user, User.Estado.SUSPENDIDO, request.data.get("motivo") or "Suspendida desde CoreX Hub")
     return Response({"ok": True, "estado": user.estado})
 
