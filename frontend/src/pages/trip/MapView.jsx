@@ -6,6 +6,7 @@ import { IDEA_CATS, KINDS } from '../../lib/constants'
 import { EventDetail } from '../../components/events'
 import { Empty, Skeleton, useAsync } from '../../components/ui'
 import { useTrip } from './TripLayout'
+import { useAuth } from '../../lib/auth'
 
 const COLORS = { flight: '#2f80ed', lodging: '#8b5cf6', transport: '#f2994a', activity: '#ff6b4a', food: '#e0457b', other: '#16a085', idea: '#f2c94c' }
 
@@ -40,14 +41,20 @@ export default function MapView() {
   const ref = useRef(null)
   const mapRef = useRef(null)
   const [open, setOpen] = useState(null)
+  const { config } = useAuth()
+  const tiles = {
+    url: config?.map?.tiles || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    attribution: config?.map?.attribution || '&copy; OpenStreetMap',
+  }
 
   useEffect(() => {
     if (!data || !ref.current || (!data.points.length && !data.center)) return
     const map = L.map(ref.current, { zoomControl: true, attributionControl: true })
     mapRef.current = map
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    L.tileLayer(tiles.url, {
       maxZoom: 19,
-      attribution: '&copy; OpenStreetMap',
+      attribution: tiles.attribution,
+      referrerPolicy: 'strict-origin-when-cross-origin',
     }).addTo(map)
 
     const bounds = []

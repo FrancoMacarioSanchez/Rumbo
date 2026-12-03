@@ -201,27 +201,26 @@ def cambiar_plan(request, ref):
         advertencias.append("No vino plan: se mantiene el actual")
     return Response({"ok": True, **({"advertencias": advertencias} if advertencias else {})})
 
-# ------------------------------------------------------- inspección de la base (solo lectura)
+# ------------------------------------------------------- inspección de la base (y edición controlada)
 # En Rumbo cada cuenta es un tenant: «tenant» = cada tabla filtrada por su vínculo con la cuenta
 # (viajes que organiza, sus eventos, gastos…). Ver apps/corex_hub/db.py.
+# GET db/<tabla>/ filas · POST crear · GET db/<tabla>/<pk>/ fila · POST editar o borrar (accion=borrar).
+# La escritura necesita COREX_DB_EDITABLE = True en settings.
 def _db_apagada():
     return None if corex_db.habilitado() else error("La inspección de la base está apagada en este SaaS", 404)
 
 
+def _alcance(ref):
+    if ref is None:
+        return (lambda m: m._default_manager.all()), None
+    user = _get(ref)
+    return (corex_db.filtro_por_relacion(user), None) if user else (None, error("Cuenta inexistente", 404))
+
+
 @hub_view(["GET"])
 def db_general(request):
-    return _db_apagada() or Response({"alcance": "general", "tablas": corex_db.resumen(corex_db.modelos())})
-
-
-@hub_view(["GET"])
-def db_general_tabla(request, tabla):
-    err = _db_apagada()
-    if err:
-        return err
-    modelo = corex_db.buscar(tabla, corex_db.modelos())
-    if not modelo:
-        return error("Tabla inexistente", 404)
-    return Response(corex_db.filas(modelo, modelo._default_manager.all(), request.query_params))
+    return _db_apagada() or Response({"alcance": "general", "editable": corex_db.escritura_habilitada(),
+                                      "tablas": corex_db.resumen(corex_db.modelos())})
 
 
 @hub_view(["GET"])
@@ -229,26 +228,53 @@ def db_tenant(request, ref):
     err = _db_apagada()
     if err:
         return err
-    user = _get(ref)
-    if not user:
-        return error("Cuenta inexistente", 404)
-    tablas = corex_db.resumen(corex_db.modelos(), corex_db.filtro_por_relacion(user))
-    return Response({"alcance": "tenant", "tenant": ref, "tablas": tablas})
+    filtro, err = _alcance(ref)
+    if err:
+        return err
+    return Response({"alcance": "tenant", "tenant": ref, "editable": corex_db.escritura_habilitada(),
+                     "tablas": corex_db.resumen(corex_db.modelos(), filtro)})
 
 
-@hub_view(["GET"])
-def db_tenant_tabla(request, ref, tabla):
+def _tabla(request, tabla, ref=None, pk=None):
     err = _db_apagada()
     if err:
         return err
-    user = _get(ref)
-    if not user:
-        return error("Cuenta inexistente", 404)
+    filtro, err = _alcance(ref)
+    if err:
+        return err
     modelo = corex_db.buscar(tabla, corex_db.modelos())
-    qs = corex_db.filtro_por_relacion(user)(modelo) if modelo else None
+    qs = filtro(modelo) if modelo else None
     if qs is None:
-        return error("Tabla inexistente o sin datos de la cuenta", 404)
-    return Response({**corex_db.filas(modelo, qs, request.query_params), "tenant": ref})
+        return error("Tabla inexistente" + (" o sin datos de la cuenta" if ref else ""), 404)
+    datos = request.data if request.method == "POST" else None
+    if pk is not None:
+        cuerpo, status = corex_db.atender(request.method, datos, modelo, qs, pk=pk)
+        return Response(cuerpo, status=status)
+    if request.method == "POST":
+        cuerpo, status = corex_db.atender("POST", datos, modelo, qs, iniciales=corex_db.valores_iniciales(filtro, modelo))
+        return Response(cuerpo, status=status)
+    cuerpo = corex_db.filas(modelo, qs, request.query_params)
+    return Response({**cuerpo, "tenant": ref} if ref else cuerpo)
+
+
+@hub_view(["GET", "POST"])
+def db_general_tabla(request, tabla):
+    return _tabla(request, tabla)
+
+
+@hub_view(["GET", "POST"])
+def db_general_fila(request, tabla, pk):
+    return _tabla(request, tabla, pk=pk)
+
+
+@hub_view(["GET", "POST"])
+def db_tenant_tabla(request, ref, tabla):
+    return _tabla(request, tabla, ref=ref)
+
+
+@hub_view(["GET", "POST"])
+def db_tenant_fila(request, ref, tabla, pk):
+    return _tabla(request, tabla, ref=ref, pk=pk)
 
 
 def hub_exception_handler(exc, context):

@@ -24,6 +24,7 @@ def config(request):
             "google_enabled": bool(settings.SOCIALACCOUNT_PROVIDERS["google"]["APPS"][0]["client_id"]),
             "dev_login": settings.DEBUG,
             "authenticated": request.user.is_authenticated,
+            "map": {"tiles": settings.MAP_TILES_URL, "attribution": settings.MAP_TILES_ATTRIBUTION},
             "adsense": (
                 {"client": settings.ADSENSE_CLIENT, "slot": settings.ADSENSE_SLOT}
                 if settings.ADSENSE_CLIENT and settings.ADSENSE_SLOT and not settings.DEBUG

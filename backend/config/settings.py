@@ -142,6 +142,8 @@ if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SECURE_HSTS_SECONDS = 60 * 60 * 24 * 30
     SECURE_CONTENT_TYPE_NOSNIFF = True
+# Los servidores de mapas (OpenStreetMap) exigen el Referer: sin esto bloquean los tiles con 403.
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 
 # --- allauth: ingreso y registro con Google ---
 AUTHENTICATION_BACKENDS = [
@@ -201,12 +203,19 @@ FLIGHT_MANUAL_REFRESH_MINUTES = int(env("FLIGHT_MANUAL_REFRESH_MINUTES", "5") or
 # --- CoreX Hub ---
 COREX_SERVICE = "rumbo"
 COREX_AGENT_TOKEN = env("COREX_AGENT_TOKEN")
+# Panel dev del Hub: permitir crear/editar/borrar filas de esta base (solo superusuarios del Hub). Apagado por defecto.
+COREX_DB_EDITABLE = os.environ.get("COREX_DB_EDITABLE", "0").strip().lower() in ("1", "true", "yes", "si", "sí")
 HUB_URL = env("HUB_URL").rstrip("/")
 HUB_INGEST_TOKEN = env("HUB_INGEST_TOKEN")
 
 # --- Google AdSense (opcional: si no hay anuncio propio para mostrar, sale uno de AdSense) ---
 ADSENSE_CLIENT = env("ADSENSE_CLIENT", "ca-pub-4869483688453087")
 ADSENSE_SLOT = env("ADSENSE_SLOT")  # id del bloque de anuncios
+
+# --- Mapa ---
+# Por defecto OpenStreetMap (sin key). Para mucho tráfico, poné la URL de MapTiler/Stadia con tu key.
+MAP_TILES_URL = env("MAP_TILES_URL", "https://tile.openstreetmap.org/{z}/{x}/{y}.png")
+MAP_TILES_ATTRIBUTION = env("MAP_TILES_ATTRIBUTION", "&copy; OpenStreetMap")
 ADSENSE_CRAWLER_TOKEN = env("ADSENSE_CRAWLER_TOKEN")  # clave para el ingreso del robot de AdSense
 
 # --- Meta (campañas de Facebook / Instagram): Pixel + Conversions API. Vacío = apagado ---
