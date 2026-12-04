@@ -233,21 +233,13 @@ LEGAL_EMAIL = env("LEGAL_EMAIL")
 SOPORTE_EMAIL = env("SOPORTE_EMAIL", "soporterumbo@corexit.tech")
 LEGAL_ACTUALIZADO = env("LEGAL_ACTUALIZADO", "29 de noviembre de 2026")
 
-# --- Email ---
-if env("EMAIL_HOST"):
-    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-    EMAIL_HOST = env("EMAIL_HOST")
-    EMAIL_PORT = int(env("EMAIL_PORT", "587"))
-    EMAIL_HOST_USER = env("EMAIL_HOST_USER")
-    EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD")
-    EMAIL_USE_TLS = True
-else:
-    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
-DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", f"{APP_NAME} <no-reply@corexit.tech>")
+# --- Email --- (sin EMAIL_HOST solo se imprimen en el log; probar con: python manage.py probar_email tu@mail.com)
+from apps.accounts.correo_config import configuracion as _correo  # noqa: E402
+
+globals().update(_correo(env, env_bool, APP_NAME, "no-reply@corexit.tech", "apps.accounts.correo_saliente"))
 
 # Errores 500 de producción por mail (ADMINS=mail1,mail2 en el .env)
 ADMINS = [(e, e) for e in env_list("ADMINS")]
-SERVER_EMAIL = DEFAULT_FROM_EMAIL
 
 LOGGING = {
     "version": 1,
